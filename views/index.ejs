@@ -1,0 +1,33 @@
+<div class="author">
+  <h1 class="author__heading">Hi, Welcome to our blog website.</h1>
+  <p class="author__body">We offer In-depth Articles on wide range of topics.</p>
+</div>
+
+<img src="/img/img1.jpg" alt="norway landscape image" class="hero-image" width="981" height="528">
+<section class="articles">
+  <h2 class="articles__heading">Latest Posts</h2>
+
+  <ul class="article-ul">
+    <% data.forEach(post => { %>
+      <li>
+        <a href="/post/<%= post._id %>">
+          <span><%= post.title %></span>
+          <span class="article-list__date"><%= post.createdAt.toDateString() %></span>
+        </a>
+      </li>
+    <% }) %>
+  </ul>
+
+  <div style="display: flex; justify-content: space-between;">
+    <% if (current > 1) { %>
+        <a href="/?page=<%= current-1 %>" class="pagination">&lt; Previous page </a>  
+    <% } %>
+    <% if (nextPage !== null) { %>
+      <div style="margin-left: auto;"></div>
+      <a href="/?page=<%= nextPage %>" class="pagination"> Next Page &gt;</a>
+    </div>
+    <% } %>
+   
+  </div>
+
+</section>
