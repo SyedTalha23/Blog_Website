@@ -26,4 +26,4 @@ const createNormalUsers = async () => {
 createNormalUsers();
 
 // Command to run:
-// node "C:\SDET Personal Project\Blog Website Project\testDataUtilityScripts\createSampleNormalUsers.js"
+// node ".\testDataUtilityScripts\createSampleNormalUsers.js"

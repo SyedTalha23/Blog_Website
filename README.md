@@ -81,6 +81,7 @@ node testDataUtilityScripts/createMultiplePosts.js
 
 ## Notes
 
+This project started from a Node.js blog tutorial and has been extended by me with custom features and improvements.
 This project is intended for:
 - Learning full stack web development using Node.js
 - QA / SDET automation practice using a real-world application

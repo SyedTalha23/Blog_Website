@@ -21,5 +21,5 @@ resetPosts();
 
 
 // command to execute this script:
-// node "C:\SDET Personal Project\Blog Website Project\testDataUtilityScripts\deleteAllPosts.js"
+// node ".\testDataUtilityScripts\deleteAllPosts.js"
 

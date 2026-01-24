@@ -26,4 +26,4 @@ const createAdminUsers = async () => {
 createAdminUsers();
 
 // Command to run:
-// node "C:\SDET Personal Project\Blog Website Project\testDataUtilityScripts\createSampleAdminUsers.js"
+// node ".\testDataUtilityScripts\createSampleAdminUsers.js"

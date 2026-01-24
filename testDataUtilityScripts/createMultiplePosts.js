@@ -7,58 +7,58 @@ const seedPosts = async () => {
     await connectDB();
 
 const posts = [
-    {
-    title: "Understanding Event Emitters in Node.js",
-    body: "Event Emitters are a core part of Node.js, enabling objects to emit named events and listeners to react to them. This post explores the EventEmitter class, registering listeners, handling errors, and creating custom event-driven architectures for scalable applications."
-  },
-  {
-    title: "File Uploads in Node.js Using Multer",
-    body: "Handling file uploads in web applications can be tricky. This tutorial demonstrates using Multer middleware in Express to handle single and multiple file uploads, storing files locally or in cloud storage, and validating file types and sizes."
-  },
-  {
-    title: "Introduction to WebSockets with Node.js",
-    body: "WebSockets provide full-duplex communication channels over a single TCP connection. Learn how to implement WebSocket servers in Node.js, send messages between clients and servers in real-time, and integrate WebSockets with Express applications."
-  },
-  {
-    title: "Rate Limiting in Node.js Applications",
-    body: "Preventing abuse and ensuring fair usage in web applications is important. This post covers implementing rate limiting in Node.js using middleware like express-rate-limit, strategies for IP-based throttling, and protecting APIs from brute-force attacks."
-  },
-  {
-    title: "Building a REST API with Express and MongoDB",
-    body: "A step-by-step guide to building a RESTful API with Express and MongoDB. Learn about setting up Express routes, creating models with Mongoose, implementing CRUD operations, and testing APIs with Postman or Insomnia."
-  },
-  {
-    title: "Using CORS in Node.js Applications",
-    body: "Cross-Origin Resource Sharing (CORS) controls which domains can access your resources. This post explains the CORS policy, how to configure it in Node.js applications using the cors package, and handling common issues when building APIs for external clients."
-  },
-  {
-    title: "Debugging Node.js Applications",
-    body: "Debugging is crucial to understanding and fixing issues in Node.js apps. Learn about using console.log effectively, the built-in Node.js debugger, Chrome DevTools integration, and logging libraries like Winston for production-ready debugging."
-  },
-  {
-    title: "Using Node.js with TypeScript",
-    body: "TypeScript brings static typing to JavaScript, reducing runtime errors and improving developer experience. This tutorial covers setting up a Node.js project with TypeScript, compiling TS to JS, and best practices for type definitions and modules."
-  },
-  {
-    title: "Creating a Command-Line Tool with Node.js",
-    body: "Node.js can be used to create powerful command-line tools. Learn how to use process.argv, read/write files, create interactive prompts with inquirer, and distribute CLI tools via npm."
-  },
-  {
-    title: "Implementing JWT Authentication in Node.js",
-    body: "JSON Web Tokens (JWT) are widely used for stateless authentication. This post explains generating, signing, and verifying JWTs, storing them in cookies or localStorage, and securing routes in Express apps."
-  },
-  {
-    title: "Caching in Node.js for Improved Performance",
-    body: "Caching frequently accessed data can dramatically improve application performance. Learn about in-memory caching with Node.js, using Redis for distributed caching, and strategies for cache invalidation and expiration."
-  },
-  {
-    title: "Scheduling Tasks in Node.js with node-cron",
-    body: "Automating repetitive tasks is essential in many applications. This tutorial covers scheduling tasks with node-cron, creating cron jobs for sending emails, database cleanups, or notifications, and handling errors in scheduled tasks."
-  },
-  {
-    title: "Implementing Pagination in Node.js APIs",
-    body: "Pagination is important for improving performance and user experience when dealing with large datasets. This post explains implementing pagination in Node.js APIs using query parameters, Mongoose queries, and generating metadata for frontend use."
-  },
+  //   {
+  //   title: "Understanding Event Emitters in Node.js",
+  //   body: "Event Emitters are a core part of Node.js, enabling objects to emit named events and listeners to react to them. This post explores the EventEmitter class, registering listeners, handling errors, and creating custom event-driven architectures for scalable applications."
+  // },
+  // {
+  //   title: "File Uploads in Node.js Using Multer",
+  //   body: "Handling file uploads in web applications can be tricky. This tutorial demonstrates using Multer middleware in Express to handle single and multiple file uploads, storing files locally or in cloud storage, and validating file types and sizes."
+  // },
+  // {
+  //   title: "Introduction to WebSockets with Node.js",
+  //   body: "WebSockets provide full-duplex communication channels over a single TCP connection. Learn how to implement WebSocket servers in Node.js, send messages between clients and servers in real-time, and integrate WebSockets with Express applications."
+  // },
+  // {
+  //   title: "Rate Limiting in Node.js Applications",
+  //   body: "Preventing abuse and ensuring fair usage in web applications is important. This post covers implementing rate limiting in Node.js using middleware like express-rate-limit, strategies for IP-based throttling, and protecting APIs from brute-force attacks."
+  // },
+  // {
+  //   title: "Building a REST API with Express and MongoDB",
+  //   body: "A step-by-step guide to building a RESTful API with Express and MongoDB. Learn about setting up Express routes, creating models with Mongoose, implementing CRUD operations, and testing APIs with Postman or Insomnia."
+  // },
+  // {
+  //   title: "Using CORS in Node.js Applications",
+  //   body: "Cross-Origin Resource Sharing (CORS) controls which domains can access your resources. This post explains the CORS policy, how to configure it in Node.js applications using the cors package, and handling common issues when building APIs for external clients."
+  // },
+  // {
+  //   title: "Debugging Node.js Applications",
+  //   body: "Debugging is crucial to understanding and fixing issues in Node.js apps. Learn about using console.log effectively, the built-in Node.js debugger, Chrome DevTools integration, and logging libraries like Winston for production-ready debugging."
+  // },
+  // {
+  //   title: "Using Node.js with TypeScript",
+  //   body: "TypeScript brings static typing to JavaScript, reducing runtime errors and improving developer experience. This tutorial covers setting up a Node.js project with TypeScript, compiling TS to JS, and best practices for type definitions and modules."
+  // },
+  // {
+  //   title: "Creating a Command-Line Tool with Node.js",
+  //   body: "Node.js can be used to create powerful command-line tools. Learn how to use process.argv, read/write files, create interactive prompts with inquirer, and distribute CLI tools via npm."
+  // },
+  // {
+  //   title: "Implementing JWT Authentication in Node.js",
+  //   body: "JSON Web Tokens (JWT) are widely used for stateless authentication. This post explains generating, signing, and verifying JWTs, storing them in cookies or localStorage, and securing routes in Express apps."
+  // },
+  // {
+  //   title: "Caching in Node.js for Improved Performance",
+  //   body: "Caching frequently accessed data can dramatically improve application performance. Learn about in-memory caching with Node.js, using Redis for distributed caching, and strategies for cache invalidation and expiration."
+  // },
+  // {
+  //   title: "Scheduling Tasks in Node.js with node-cron",
+  //   body: "Automating repetitive tasks is essential in many applications. This tutorial covers scheduling tasks with node-cron, creating cron jobs for sending emails, database cleanups, or notifications, and handling errors in scheduled tasks."
+  // },
+  // {
+  //   title: "Implementing Pagination in Node.js APIs",
+  //   body: "Pagination is important for improving performance and user experience when dealing with large datasets. This post explains implementing pagination in Node.js APIs using query parameters, Mongoose queries, and generating metadata for frontend use."
+  // },
 {
     title: "Creating a Command-Line Tool with Node.js",
     body: `Creating a command-line tool with Node.js is a practical way to automate tasks and improve development workflows. Command-line interfaces, commonly known as CLIs, allow developers to interact with programs directly from the terminal. Popular tools such as npm, git, and eslint are everyday examples that demonstrate how powerful and efficient CLI-based tools can be. With its cross-platform nature and large ecosystem, Node.js has become a preferred choice for building custom command-line applications.
@@ -322,15 +322,26 @@ In conclusion, working with environment variables in Node.js is essential for bu
 
     const inserted = await Post.insertMany(posts);
     console.log(`Inserted ${inserted.length} posts`);
+    return inserted.length;
 
-    process.exit(0);
+    // process.exit(0);
   } catch (err) {
     console.error('Error seeding posts:', err);
-    process.exit(1);
+    // process.exit(1);
   }
 };
 
-seedPosts();
+// seedPosts();
+
+// Export for Cypress
+module.exports = { seedPosts };
+
+// to be able to run as script directly through node
+if (require.main === module) {
+  seedPosts()
+    .then(() => process.exit(0))
+    .catch(() => process.exit(1));
+}
 
 // command to execute this script:
-// node "C:\SDET Personal Project\Blog Website Project\testDataUtilityScripts\createMultiplePosts.js"
+// node ".\testDataUtilityScripts\createMultiplePosts.js"

@@ -19,4 +19,4 @@ const resetAdminUsers = async () => {
 resetAdminUsers();
 
 // Command to run:
-// node "C:\SDET Personal Project\Blog Website Project\testDataUtilityScripts\deleteAllAdminUsers.js"
+// node ".\testDataUtilityScripts\deleteAllAdminUsers.js"
