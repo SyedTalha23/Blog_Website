@@ -1,10 +1,11 @@
 MIT License
 
+This project is based on the Node.js blog website tutorial by Raddy (MIT License).
+Additional features, customizations, improvements, and a Cypress UI automation
+suite using BDD Cucumber have been developed and added by Syed Talha Ahmed.
+
 Copyright (c) 2023 Raddy
 Copyright (c) 2026 Syed Talha Ahmed
-
-This project is based on the Node.js blog tutorial by Raddy (MIT License).
-Custom features and improvements have been added by the author of this repository.
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal

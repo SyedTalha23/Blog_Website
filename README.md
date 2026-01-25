@@ -25,6 +25,8 @@ This project supports admin users, normal users, authentication, CRUD operations
 - EJS
 - JWT Authentication
 - Express Sessions
+- Cypress
+- Cucumber (BDD)
 
 ---
 
@@ -34,6 +36,7 @@ This project supports admin users, normal users, authentication, CRUD operations
 - views/ – EJS templates and layouts
 - public/ – Static assets (CSS, JS, images)
 - testDataUtilityScripts/ – Scripts for creating/deleting test data
+- cypress/ – UI automation suite
 
 ---
 
@@ -41,7 +44,6 @@ This project supports admin users, normal users, authentication, CRUD operations
 
 Create a `.env` file in the root directory with the following values:
 
-PORT=5000  
 MONGODB_URI=your_mongodb_connection_string  
 JWT_SECRET=your_jwt_secret  
 SESSION_SECRET=your_session_secret  
@@ -85,3 +87,23 @@ This project started from a Node.js blog tutorial and has been extended by me wi
 This project is intended for:
 - Learning full stack web development using Node.js
 - QA / SDET automation practice using a real-world application
+
+---
+
+## Notes
+
+This project started from a Node.js blog tutorial and the original application has been extended and enhanced by Syed Talha Ahmed with:
+- Custom features and improvements to the blog application
+- Additional refinements to existing functionality
+- A complete Cypress UI automation test suite implemented using BDD Cucumber
+- Page Object Model–based test architecture
+- Reusable step definitions and test utilities for realistic SDET practice
+
+## Purpose of this Project
+
+This project is intended for:
+- Learning and practicing full-stack web development using Node.js, Express, and MongoDB
+- Hands-on SDET automation practice using a real-world application
+- Demonstrating Cypress + Cucumber (BDD) automation skills in a production-like setup
+
+

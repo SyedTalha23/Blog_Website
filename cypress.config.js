@@ -2,6 +2,9 @@ const { defineConfig } = require("cypress");
 const createBundler = require("@bahmutov/cypress-esbuild-preprocessor");
 const { addCucumberPreprocessorPlugin } = require("@badeball/cypress-cucumber-preprocessor");
 const { createEsbuildPlugin } = require("@badeball/cypress-cucumber-preprocessor/esbuild");
+const allureWriter = require('@shelex/cypress-allure-plugin/writer');
+
+
 const { seedPosts } = require("./testDataUtilityScripts/createMultiplePosts");
 
 module.exports = defineConfig({
@@ -11,6 +14,9 @@ module.exports = defineConfig({
     specPattern: "**/*.feature",
 
     async setupNodeEvents(on, config) {
+
+      //Register allure plugin
+      allureWriter(on, config);
 
       // Task to run a script to create blog posts in DB
       on("task", {
@@ -39,5 +45,10 @@ module.exports = defineConfig({
 
       return config;
     },
+    env: {
+      allureReuseAfterSpec: true,
+      allure: true
+    }
+
   },
 });
