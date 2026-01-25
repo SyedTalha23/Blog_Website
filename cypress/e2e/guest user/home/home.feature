@@ -1,7 +1,7 @@
 Feature: Home Page
   As a guest user
-  I want to visit the home page
-  So that I can see the blog landing page
+  I want to browse and interact with the blog website
+  So that I can read posts, navigate pages, and search for content
 
   Scenario: Guest visits the home page
     Given I am a guest user
@@ -39,7 +39,6 @@ Feature: Home Page
     When I search for a post with keyword 'mongoose'
     Then I should see posts related to 'mongoose'
     And I should be open the posts related to 'mongoose'
-
 
   Scenario: Guest searches with no results
     Given I am a guest user

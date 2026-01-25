@@ -1,9 +1,9 @@
 require('dotenv').config();
 const connectDB = require('../server/config/db');
-const NormalUser = require('../server/models/normalUser');
+const standardUser = require('../server/models/standardUser');
 const bcrypt = require('bcrypt');
 
-const createNormalUsers = async () => {
+const createStandardUsers = async () => {
   try {
     await connectDB();
 
@@ -13,17 +13,17 @@ const createNormalUsers = async () => {
       { username: 'user3', password: await bcrypt.hash('user123', 10) }
     ];
 
-    const inserted = await NormalUser.insertMany(users);
-    console.log(`Inserted ${inserted.length} normal users`);
+    const inserted = await standardUser.insertMany(users);
+    console.log(`Inserted ${inserted.length} standard users`);
     process.exit(0);
 
   } catch (error) {
-    console.error('Error creating normal users:', error);
+    console.error('Error creating standard users:', error);
     process.exit(1);
   }
 };
 
-createNormalUsers();
+createStandardUsers();
 
 // Command to run:
-// node ".\testDataUtilityScripts\createSampleNormalUsers.js"
+// node ".\testDataUtilityScripts\createSampleStandardUsers.js"

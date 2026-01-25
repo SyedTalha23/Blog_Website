@@ -1,6 +1,6 @@
 const jwt = require('jsonwebtoken');
 const adminUser = require('../models/adminUser');
-const normalUser = require('../models/normalUser');
+const standardUser = require('../models/standardUser');
 
 const jwtSecret = process.env.JWT_SECRET;
 
@@ -27,12 +27,12 @@ const loggedInUserInfo = async (req, res, next) => {
       }
     }
 
-    if (decoded.role === 'normalUser') {
-      const user = await normalUser.findById(decoded.userId);
+    if (decoded.role === 'standardUser') {
+      const user = await standardUser.findById(decoded.userId);
       if (user) {
         res.locals.loggedInUser = {
           username: user.username,
-          role: 'normalUser'
+          role: 'standardUser'
         };
       }
     }

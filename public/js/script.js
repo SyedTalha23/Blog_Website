@@ -61,7 +61,7 @@ document.addEventListener('DOMContentLoaded', function() {
   }
 
   
-  // applying validation on both admin registration form and normal user registration form
+  // applying validation on both admin registration form and standard user registration form
   addFormValidation('adminRegisterForm', 'username', 'password', 'errorMsg');
-  addFormValidation('normalUserRegisterForm', 'normalUsername', 'normalPassword', 'normalErrorMsg');
+  addFormValidation('standardUserRegisterForm', 'standardUsername', 'standardUserPassword', 'standardUserErrorMsg');
 });

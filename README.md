@@ -1,13 +1,13 @@
 # Blog Website (Node.js & MongoDB)
 
 A simple blog website built using Node.js, Express, MongoDB, and EJS.
-This project supports admin users, normal users, authentication, CRUD operations for posts, and basic pagination and search.
+This project supports admin users, standard users, authentication, CRUD operations for posts, and basic pagination and search.
 
 ---
 
 ## Features
 
-- Admin and Normal User roles
+- Admin and Standard User roles
 - JWT-based authentication using cookies
 - Create, edit, delete blog posts
 - Pagination and search functionality
@@ -77,7 +77,7 @@ Create multiple posts:
 
 node testDataUtilityScripts/createMultiplePosts.js
 
-(Similar scripts exist for creating and deleting admin and normal users.)
+(Similar scripts exist for creating and deleting admin and standard users.)
 
 ---
 

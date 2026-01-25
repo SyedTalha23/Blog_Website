@@ -1,11 +1,11 @@
 const express = require('express');
 const router = express.Router();
 const Post = require('../models/Post');
-const normalUser = require('../models/normalUser');
+const standardUser = require('../models/standardUser');
 const bcrypt = require('bcrypt');
 const jwt = require('jsonwebtoken');
 
-const userLayout = '../views/layouts/normalUser';
+const userLayout = '../views/layouts/standardUser';
 const jwtSecret = process.env.JWT_SECRET;
 
 
@@ -31,10 +31,10 @@ const authMiddleware = async (req, res, next) => {
       if (user) {
         res.locals.loggedInUser = { username: user.username, role: 'adminUser' };
       }
-    } else if (decoded.role === 'normalUser') {
-      const user = await normalUser.findById(decoded.userId);
+    } else if (decoded.role === 'standardUser') {
+      const user = await standardUser.findById(decoded.userId);
       if (user) {
-        res.locals.loggedInUser = { username: user.username, role: 'normalUser' };
+        res.locals.loggedInUser = { username: user.username, role: 'standardUser' };
       }
     }
 
@@ -67,27 +67,27 @@ const jwtCookieOptions = {
   maxAge: 1000 * 60 * 60 * 24 // 1 day
 };
 
-//GET /normalUser - get get the login page for normal users
-router.get('/normalUser', async (req, res) => {
+//GET /standardUser - get get the login page for standard users
+router.get('/standardUser', async (req, res) => {
   try {
     const locals = {
       title: "User",
       description: "Simple Blog created with NodeJs, Express & MongoDb."
     }
 
-    res.render('normalUser/index', { locals, layout: userLayout });
+    res.render('standardUser/index', { locals, layout: userLayout });
   } catch (error) {
     console.log(error);
   }
 });
 
 
-// POST /normalUser - post route to validate the user's login credentials on form submission
-router.post('/normalUser', async (req, res) => {
+// POST /standardUser - post route to validate the user's login credentials on form submission
+router.post('/standardUser', async (req, res) => {
   try {
     const { username, password } = req.body;
 
-    const user = await normalUser.findOne({ username });
+    const user = await standardUser.findOne({ username });
 
     if (!user) {
       return res.status(401).json({ message: 'Invalid credentials' });
@@ -99,7 +99,7 @@ router.post('/normalUser', async (req, res) => {
       return res.status(401).json({ message: 'Invalid credentials' });
     }
 
-    const token = jwt.sign({ userId: user._id, role: 'normalUser' }, jwtSecret,{ expiresIn: '1d' });
+    const token = jwt.sign({ userId: user._id, role: 'standardUser' }, jwtSecret,{ expiresIn: '1d' });
     res.cookie('token', token, jwtCookieOptions);
     res.redirect('/');
 
@@ -110,22 +110,22 @@ router.post('/normalUser', async (req, res) => {
 });
 
 //get low level user register page
-router.get('/normalUserRegister', async (req, res) => {
+router.get('/standardUserRegister', async (req, res) => {
   try {
     const locals = {
       title: "User",
       description: "Simple Blog created with NodeJs, Express & MongoDb."
     }
 
-    res.render('normalUser/user-register.ejs', { locals, layout: userLayout });
+    res.render('standardUser/user-register.ejs', { locals, layout: userLayout });
   } catch (error) {
     console.error(error);
     res.status(500).send('Internal Server Error');
   }
 });
 
-// POST /normalUserRegister - route to validate and create normal user in db
-router.post('/normalUserRegister', async (req, res) => {
+// POST /standardUserRegister - route to validate and create standard user in db
+router.post('/standardUserRegister', async (req, res) => {
 
   try {
 
@@ -145,7 +145,7 @@ router.post('/normalUserRegister', async (req, res) => {
     const hashedPassword = await bcrypt.hash(password, 10);
 
     try {
-      const user = await normalUser.create({ username, password: hashedPassword });
+      const user = await standardUser.create({ username, password: hashedPassword });
       res.status(201).json({ message: 'User Created'});
 
 
@@ -165,11 +165,11 @@ router.post('/normalUserRegister', async (req, res) => {
 
 
 
-// GET /userDashboard - to display dashboard page for normal user
+// GET /userDashboard - to display dashboard page for standard user
 router.get(
   '/userDashboard',
   authMiddleware,
-  requireRole('normalUser'),
+  requireRole('standardUser'),
   async (req, res) => {
     try {
       const locals = {
@@ -179,7 +179,7 @@ router.get(
 
       const data = await Post.find();
 
-      res.render('normalUser/dashboard', {
+      res.render('standardUser/dashboard', {
         locals,
         data,
         layout: userLayout
@@ -193,8 +193,8 @@ router.get(
 
 
 
-// GET /normalUserAddPost - to display post creation page for normal user
-router.get('/normalUserAddPost', authMiddleware, requireRole('normalUser'), async (req, res) => {
+// GET /standardUserAddPost - to display post creation page for standard user
+router.get('/standardUserAddPost', authMiddleware, requireRole('standardUser'), async (req, res) => {
   try {
     const locals = {
       title: 'Add Post',
@@ -202,7 +202,7 @@ router.get('/normalUserAddPost', authMiddleware, requireRole('normalUser'), asyn
     }
 
     const data = await Post.find();
-    res.render('normalUser/normalUserAddPost', {
+    res.render('standardUser/standardUserAddPost', {
       locals,
       layout: userLayout
     });
@@ -214,8 +214,8 @@ router.get('/normalUserAddPost', authMiddleware, requireRole('normalUser'), asyn
 });
 
 
-// POST /normalUserAddPost - route to save the post created by user in db on form submission
-router.post('/normalUserAddPost', authMiddleware, requireRole('normalUser'), async (req, res) => {
+// POST /standardUserAddPost - route to save the post created by user in db on form submission
+router.post('/standardUserAddPost', authMiddleware, requireRole('standardUser'), async (req, res) => {
   try {
     try {
       const newPost = new Post({

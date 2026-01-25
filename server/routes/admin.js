@@ -30,10 +30,10 @@ const authMiddleware = async (req, res, next) => {
       if (user) {
         res.locals.loggedInUser = { username: user.username, role: 'adminUser' };
       }
-    } else if (decoded.role === 'normalUser') {
-      const user = await normalUser.findById(decoded.userId);
+    } else if (decoded.role === 'standardUser') {
+      const user = await standardUser.findById(decoded.userId);
       if (user) {
-        res.locals.loggedInUser = { username: user.username, role: 'normalUser' };
+        res.locals.loggedInUser = { username: user.username, role: 'standardUser' };
       }
     }
 
