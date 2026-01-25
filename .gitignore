@@ -130,3 +130,5 @@ dist
 # Cypress automation framework related
 allure-report/
 allure-results/
+cypress/videos/
+cypress/screenshots/

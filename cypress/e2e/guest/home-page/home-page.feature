@@ -21,15 +21,28 @@ Feature: Home Page
     When I click on the 'Next Page'
     Then I should see second page of blog posts
 
-  # Scenario: Guest searches for a post
-  #   Given I am a guest user
-  #   And I am on the home page
-  #   When I search for a post with keyword "JavaScript"
-  #   Then I should see posts related to "JavaScript"
+  Scenario: Guest clicks on About
+    Given I am a guest user
+    And I am on the home page
+    When I click on the 'About'
+    Then I should see About page of blog website with proper information
+
+  Scenario: Guest clicks on Contact
+    Given I am a guest user
+    And I am on the home page
+    When I click on the 'Contact'
+    Then I should see Contact page of blog website with proper information
+
+  Scenario: Guest searches for a post
+    Given I am a guest user
+    And I am on the home page
+    When I search for a post with keyword 'mongoose'
+    Then I should see posts related to 'mongoose'
+    And I should be open the posts related to 'mongoose'
 
 
-  # Scenario: Guest searches with no results
-  #   Given I am a guest user
-  #   And I am on the home page
-  #   When I search for a post with keyword "randomnonsense"
-  #   Then I should see a message saying "No posts found"
+  Scenario: Guest searches with no results
+    Given I am a guest user
+    And I am on the home page
+    When I search for a post with keyword 'randomnonsense'
+    Then I should see a message saying 'No results found'
