@@ -221,7 +221,10 @@ router.post('/standardUserAddPost', authMiddleware, requireRole('standardUser'),
     try {
       const newPost = new Post({
         title: req.body.title,
-        body: req.body.body
+        body: req.body.body,
+        authorUsername: res.locals.loggedInUser ? res.locals.loggedInUser.username : null,
+        authorId: req.userId || null,
+        authorRole: req.decoded ? req.decoded.role : null
       });
 
       await Post.create(newPost);

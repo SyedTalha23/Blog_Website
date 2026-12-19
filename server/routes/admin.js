@@ -3,7 +3,6 @@ const router = express.Router();
 const Post = require('../models/Post');
 const Comment = require('../models/Comment');
 const adminUser = require('../models/adminUser');
-const standardUser = require('../models/standardUser');
 const bcrypt = require('bcrypt');
 const jwt = require('jsonwebtoken');
 
@@ -230,7 +229,10 @@ router.post('/adminAddPost', authMiddleware, requireRole('adminUser'), async (re
   try {
     const newPost = new Post({
       title: req.body.title,
-      body: req.body.body
+      body: req.body.body,
+      authorUsername: res.locals.loggedInUser ? res.locals.loggedInUser.username : null,
+      authorId: req.userId || null,
+      authorRole: req.decoded ? req.decoded.role : null
     });
 
     await Post.create(newPost);

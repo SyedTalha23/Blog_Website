@@ -320,7 +320,32 @@ In conclusion, working with environment variables in Node.js is essential for bu
 
 
 
-    const inserted = await Post.insertMany(posts);
+    const sampleAuthors = [
+      'alex',
+      'maya',
+      'sam',
+      'John',
+      'jordan',
+      'lucas'
+    ];
+
+    const now = Date.now();
+    const oneDayMs = 1000 * 60 * 60 * 24;
+    const postsWithMetadata = posts.map((post, index) => {
+      const authorUsername = sampleAuthors[Math.floor(Math.random() * sampleAuthors.length)];
+      const timestamp = new Date(now - index * oneDayMs);
+
+      return {
+        ...post,
+        authorUsername,
+        authorId: null,
+        authorRole: "standardUser",
+        createdAt: timestamp,
+        updatedAt: timestamp
+      };
+    });
+
+    const inserted = await Post.insertMany(postsWithMetadata);
     console.log(`Inserted ${inserted.length} posts`);
     return inserted.length;
 

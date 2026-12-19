@@ -11,7 +11,10 @@
       <% data.forEach(post => { %>
         <li>
           <a href="/post/<%= post._id %>">
-            <span><%= post.title %></span>
+            <div class="article-list__info">
+              <span><%= post.title %></span>
+              <span class="article-list__author">By <%= post.authorUsername || 'Unknown' %></span>
+            </div>
             <span class="article-list__date"><%= post.createdAt.toDateString() %></span>
           </a>
         </li>

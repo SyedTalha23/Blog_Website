@@ -53,6 +53,18 @@ router.get('/post/:id', async (req, res) => {
 
     const comments = await Comment.find({ postId: slug }).sort({ createdAt: -1 });
 
+    const upvotes = data.upvotes || [];
+    const downvotes = data.downvotes || [];
+    const loggedInUser = res.locals.loggedInUser;
+    let userVote = null;
+    if (loggedInUser) {
+      if (upvotes.some(v => v.userId.toString() === loggedInUser.id && v.userRole === loggedInUser.role)) {
+        userVote = 'upvote';
+      } else if (downvotes.some(v => v.userId.toString() === loggedInUser.id && v.userRole === loggedInUser.role)) {
+        userVote = 'downvote';
+      }
+    }
+
     const locals = {
       title: data.title,
       description: "Simple Blog created with NodeJs, Express & MongoDb.",
@@ -62,6 +74,9 @@ router.get('/post/:id', async (req, res) => {
       locals,
       data,
       comments,
+      upvoteCount: upvotes.length,
+      downvoteCount: downvotes.length,
+      userVote,
       currentRoute: `/post/${slug}`
     });
   } catch (error) {
@@ -79,6 +94,49 @@ const isCommentOwner = (comment, user) => {
   }
   return comment.username === user.username;
 };
+
+
+//POST /post/:id/vote - toggle upvote or downvote on a post (admin or standard logged-in user)
+router.post('/post/:id/vote', async (req, res) => {
+  try {
+    if (!res.locals.loggedInUser) {
+      return res.status(401).send('Unauthorized. Please log in to vote.');
+    }
+
+    const { type } = req.body;
+    if (type !== 'upvote' && type !== 'downvote') {
+      return res.status(400).send('Invalid vote type.');
+    }
+
+    const post = await Post.findById(req.params.id);
+    if (!post) {
+      return res.status(404).send('Post not found.');
+    }
+
+    const { id: userId, role: userRole } = res.locals.loggedInUser;
+    const isSameUser = (v) => v.userId.toString() === userId && v.userRole === userRole;
+
+    const alreadyUpvoted = post.upvotes.some(isSameUser);
+    const alreadyDownvoted = post.downvotes.some(isSameUser);
+
+    // Always clear any existing vote by this user first
+    post.upvotes = post.upvotes.filter(v => !isSameUser(v));
+    post.downvotes = post.downvotes.filter(v => !isSameUser(v));
+
+    // Toggle the clicked vote on if it wasn't already active
+    if (type === 'upvote' && !alreadyUpvoted) {
+      post.upvotes.push({ userId, userRole });
+    } else if (type === 'downvote' && !alreadyDownvoted) {
+      post.downvotes.push({ userId, userRole });
+    }
+
+    await post.save();
+    res.redirect(`/post/${post._id}`);
+  } catch (error) {
+    console.log(error);
+    res.status(500).send('Internal Server Error');
+  }
+});
 
 
 //POST /post/:id/comments - add a comment (admin or standard logged-in user)

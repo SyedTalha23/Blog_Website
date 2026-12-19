@@ -1,6 +1,7 @@
 require('dotenv').config();
 const connectDB = require('../server/config/db'); 
-const Post = require('../server/models/Post');   
+const Post = require('../server/models/Post');
+const Comment = require('../server/models/Comment');   
 
 const resetPosts = async () => {
   try {
@@ -8,7 +9,8 @@ const resetPosts = async () => {
     await connectDB();
 
     const result = await Post.deleteMany({});
-    console.log(`Deleted ${result.deletedCount} posts`);
+    const commentResult = await Comment.deleteMany({});
+    console.log(`Deleted ${result.deletedCount} posts and ${commentResult.deletedCount} comments`);
     process.exit(0);
 
   } catch (error) {

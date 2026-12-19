@@ -1,5 +1,55 @@
 <h1 class="article-title"><%= data.title %></h1>
+<p class="article-meta">
+  By <strong><%= data.authorUsername || 'Unknown' %></strong>
+  &middot; <%= data.createdAt.toLocaleString() %>
+  <% if (data.updatedAt && data.updatedAt.getTime() > data.createdAt.getTime() + 1000) { %>
+    &middot; Updated <%= data.updatedAt.toLocaleString() %>
+  <% } %>
+</p>
 <article class="article-body"><%= data.body %></article>
+
+<div class="post-votes">
+  <% if (loggedInUser) { %>
+    <form action="/post/<%= data._id %>/vote" method="POST" class="vote-form">
+      <input type="hidden" name="type" value="upvote">
+      <button
+        type="submit"
+        class="vote-btn <%= userVote === 'upvote' ? 'vote-btn--upvote-active' : '' %>"
+        aria-pressed="<%= userVote === 'upvote' %>"
+      >
+        <span aria-hidden="true">&#9650;</span>
+        <span>Upvote</span>
+        <span class="vote-count"><%= upvoteCount %></span>
+      </button>
+    </form>
+    <form action="/post/<%= data._id %>/vote" method="POST" class="vote-form">
+      <input type="hidden" name="type" value="downvote">
+      <button
+        type="submit"
+        class="vote-btn <%= userVote === 'downvote' ? 'vote-btn--downvote-active' : '' %>"
+        aria-pressed="<%= userVote === 'downvote' %>"
+      >
+        <span aria-hidden="true">&#9660;</span>
+        <span>Downvote</span>
+        <span class="vote-count"><%= downvoteCount %></span>
+      </button>
+    </form>
+  <% } else { %>
+    <button type="button" class="vote-btn" disabled title="Log in to vote">
+      <span aria-hidden="true">&#9650;</span>
+      <span>Upvote</span>
+      <span class="vote-count"><%= upvoteCount %></span>
+    </button>
+    <button type="button" class="vote-btn" disabled title="Log in to vote">
+      <span aria-hidden="true">&#9660;</span>
+      <span>Downvote</span>
+      <span class="vote-count"><%= downvoteCount %></span>
+    </button>
+    <span class="vote-login-hint">
+      <a href="/standardUser">Log in</a> to vote
+    </span>
+  <% } %>
+</div>
 
 <section class="comments-section">
   <h2 class="comments-heading">Comments (<%= comments.length %>)</h2>
