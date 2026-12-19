@@ -1,2 +1,80 @@
 <h1 class="article-title"><%= data.title %></h1>
 <article class="article-body"><%= data.body %></article>
+
+<section class="comments-section">
+  <h2 class="comments-heading">Comments (<%= comments.length %>)</h2>
+
+  <% if (loggedInUser) { %>
+    <form action="/post/<%= data._id %>/comments" method="POST" class="comment-form">
+      <label for="comment-input">Add a comment as <strong><%= loggedInUser.username %></strong></label>
+      <textarea
+        id="comment-input"
+        name="comment"
+        rows="4"
+        placeholder="Write your comment..."
+        required
+      ></textarea>
+      <button type="submit" class="btn">Post Comment</button>
+    </form>
+  <% } else { %>
+    <p class="comment-login-prompt">
+      Please <a href="/standardUser">log in as a user</a> or <a href="/admin">log in as an admin</a> to leave a comment.
+    </p>
+  <% } %>
+
+  <% if (comments.length === 0) { %>
+    <p class="no-comments">No comments yet. Be the first to share your thoughts!</p>
+  <% } else { %>
+    <ul class="comments-list">
+      <% comments.forEach(comment => {
+        const isOwner = loggedInUser && (
+          comment.userId && comment.userRole
+            ? (comment.userId.toString() === loggedInUser.id && comment.userRole === loggedInUser.role)
+            : comment.username === loggedInUser.username
+        );
+        const canDelete = loggedInUser && (loggedInUser.role === 'adminUser' || isOwner);
+      %>
+        <li class="comment-item">
+          <div class="comment-header">
+            <span class="comment-author"><%= comment.username %></span>
+            <span class="comment-date">
+              <%= comment.createdAt.toLocaleString() %><% if (comment.updatedAt) { %> (edited)<% } %>
+            </span>
+          </div>
+          <p class="comment-text"><%= comment.text %></p>
+          <% if (isOwner) { %>
+            <form
+              action="/comment/<%= comment._id %>?_method=PUT"
+              method="POST"
+              class="comment-edit-form"
+              hidden
+            >
+              <textarea name="comment" rows="3" required><%= comment.text %></textarea>
+              <button type="submit" class="btn comment-action-btn">Save</button>
+            </form>
+          <% } %>
+          <% if (isOwner || canDelete) { %>
+            <div class="comment-actions">
+              <% if (isOwner) { %>
+                <button
+                  type="button"
+                  class="btn comment-action-btn comment-edit-toggle"
+                  aria-expanded="false"
+                >Edit</button>
+              <% } %>
+              <% if (canDelete) { %>
+                <form
+                  action="/comment/<%= comment._id %>?_method=DELETE"
+                  method="POST"
+                  class="comment-delete-form"
+                >
+                  <button type="submit" class="btn btn-delete comment-action-btn">Delete</button>
+                </form>
+              <% } %>
+            </div>
+          <% } %>
+        </li>
+      <% }) %>
+    </ul>
+  <% } %>
+</section>

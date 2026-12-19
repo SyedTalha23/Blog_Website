@@ -1,6 +1,7 @@
 const express = require('express');
 const router = express.Router();
 const Post = require('../models/Post');
+const Comment = require('../models/Comment');
 const adminUser = require('../models/adminUser');
 const bcrypt = require('bcrypt');
 const jwt = require('jsonwebtoken');
@@ -292,6 +293,7 @@ router.delete('/deletePost/:id', authMiddleware, requireRole('adminUser'), async
 
   try {
     await Post.deleteOne({ _id: req.params.id });
+    await Comment.deleteMany({ postId: req.params.id });
     res.redirect('/adminDashboard');
   } catch (error) {
     console.error(error);

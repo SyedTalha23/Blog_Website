@@ -490,3 +490,117 @@ img {
   margin: 40px 0;           
   font-weight: 500;
 }
+
+/* Comments Section */
+.comments-section {
+  margin-top: 3rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--gray-light);
+}
+
+.comments-heading {
+  margin-bottom: 1.5rem;
+}
+
+.comment-form label {
+  display: block;
+  margin-bottom: 0.5rem;
+  color: var(--text-dark);
+}
+
+.comment-form textarea {
+  border: 1px solid var(--gray-light);
+  border-radius: var(--border-radius);
+  background-color: #fff;
+  resize: vertical;
+}
+
+.comment-login-prompt {
+  color: var(--gray);
+  margin-bottom: 1.5rem;
+}
+
+.no-comments {
+  color: var(--gray);
+  font-style: italic;
+}
+
+.comments-list {
+  list-style: none;
+  padding: 0;
+  margin: 1.5rem 0 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.comment-item {
+  background-color: var(--creme);
+  border: 1px solid var(--gray-light);
+  border-radius: var(--border-radius);
+  padding: 1rem 1.25rem;
+}
+
+.comment-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.5rem;
+}
+
+.comment-author {
+  font-weight: 600;
+  color: var(--black);
+}
+
+.comment-date {
+  font-size: 0.85rem;
+  color: var(--gray);
+}
+
+.comment-text {
+  margin: 0.25rem 0 0.75rem 0;
+  white-space: pre-wrap;
+  color: var(--text-dark);
+}
+
+.comment-actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.comment-edit-form {
+  margin-top: 0.75rem;
+}
+
+.comment-edit-form textarea {
+  border: 1px solid var(--gray-light);
+  border-radius: var(--border-radius);
+  background-color: #fff;
+  resize: vertical;
+  margin-bottom: 0.5rem;
+}
+
+.comment-delete-form {
+  display: inline-flex;
+  margin: 0;
+}
+
+.comment-action-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  height: 32px;
+  padding: 0 14px;
+  margin: 0;
+  font-family: inherit;
+  font-size: 0.85rem;
+  line-height: 1;
+  border: none;
+  border-radius: 6px;
+}

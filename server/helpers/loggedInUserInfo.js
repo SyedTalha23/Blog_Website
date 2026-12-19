@@ -21,6 +21,7 @@ const loggedInUserInfo = async (req, res, next) => {
       const user = await adminUser.findById(decoded.userId);
       if (user) {
         res.locals.loggedInUser = {
+          id: user._id.toString(),
           username: user.username,
           role: 'adminUser'
         };
@@ -31,6 +32,7 @@ const loggedInUserInfo = async (req, res, next) => {
       const user = await standardUser.findById(decoded.userId);
       if (user) {
         res.locals.loggedInUser = {
+          id: user._id.toString(),
           username: user.username,
           role: 'standardUser'
         };

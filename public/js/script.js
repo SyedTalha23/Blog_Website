@@ -64,4 +64,29 @@ document.addEventListener('DOMContentLoaded', function() {
   // applying validation on both admin registration form and standard user registration form
   addFormValidation('adminRegisterForm', 'username', 'password', 'errorMsg');
   addFormValidation('standardUserRegisterForm', 'standardUsername', 'standardUserPassword', 'standardUserErrorMsg');
+
+  // inline comment edit toggle
+  document.querySelectorAll('.comment-edit-toggle').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const commentItem = btn.closest('.comment-item');
+      const commentText = commentItem && commentItem.querySelector('.comment-text');
+      const editForm = commentItem && commentItem.querySelector('.comment-edit-form');
+      if (!editForm) return;
+
+      const isHidden = editForm.hasAttribute('hidden');
+      if (isHidden) {
+        if (commentText) commentText.setAttribute('hidden', '');
+        editForm.removeAttribute('hidden');
+        btn.textContent = 'Cancel';
+        btn.setAttribute('aria-expanded', 'true');
+        const textarea = editForm.querySelector('textarea');
+        if (textarea) textarea.focus();
+      } else {
+        editForm.setAttribute('hidden', '');
+        if (commentText) commentText.removeAttribute('hidden');
+        btn.textContent = 'Edit';
+        btn.setAttribute('aria-expanded', 'false');
+      }
+    });
+  });
 });

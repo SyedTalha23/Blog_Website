@@ -1,6 +1,7 @@
 const express = require('express');
 const router = express.Router();
 const Post = require('../models/Post');
+const Comment = require('../models/Comment');
 
 // GET '' - to display the home page
 router.get('', async (req, res) => {
@@ -46,6 +47,11 @@ router.get('/post/:id', async (req, res) => {
     let slug = req.params.id;
 
     const data = await Post.findById({ _id: slug });
+    if (!data) {
+      return res.status(404).send('Post not found');
+    }
+
+    const comments = await Comment.find({ postId: slug }).sort({ createdAt: -1 });
 
     const locals = {
       title: data.title,
@@ -55,12 +61,117 @@ router.get('/post/:id', async (req, res) => {
     res.render('post', { 
       locals,
       data,
+      comments,
       currentRoute: `/post/${slug}`
     });
   } catch (error) {
     console.log(error);
+    res.status(500).send('Internal Server Error');
   }
 
+});
+
+
+const isCommentOwner = (comment, user) => {
+  if (!comment || !user) return false;
+  if (comment.userId && comment.userRole) {
+    return comment.userId.toString() === user.id && comment.userRole === user.role;
+  }
+  return comment.username === user.username;
+};
+
+
+//POST /post/:id/comments - add a comment (admin or standard logged-in user)
+router.post('/post/:id/comments', async (req, res) => {
+  try {
+    if (!res.locals.loggedInUser) {
+      return res.status(401).send('Unauthorized. Please log in to comment.');
+    }
+
+    const postId = req.params.id;
+    const text = (req.body.comment || '').trim();
+
+    if (!text) {
+      return res.status(400).send('Comment cannot be empty.');
+    }
+
+    const post = await Post.findById(postId);
+    if (!post) {
+      return res.status(404).send('Post not found.');
+    }
+
+    await Comment.create({
+      postId: post._id,
+      userId: res.locals.loggedInUser.id,
+      userRole: res.locals.loggedInUser.role,
+      username: res.locals.loggedInUser.username,
+      text
+    });
+
+    res.redirect(`/post/${postId}`);
+  } catch (error) {
+    console.log(error);
+    res.status(500).send('Internal Server Error');
+  }
+});
+
+
+//PUT /comment/:commentId - edit a comment (owner only, for both admin and standard users)
+router.put('/comment/:commentId', async (req, res) => {
+  try {
+    if (!res.locals.loggedInUser) {
+      return res.status(401).send('Unauthorized. Please log in.');
+    }
+
+    const text = (req.body.comment || '').trim();
+    if (!text) {
+      return res.status(400).send('Comment cannot be empty.');
+    }
+
+    const comment = await Comment.findById(req.params.commentId);
+    if (!comment) {
+      return res.status(404).send('Comment not found.');
+    }
+
+    if (!isCommentOwner(comment, res.locals.loggedInUser)) {
+      return res.status(403).send('Forbidden. You can only edit your own comments.');
+    }
+
+    comment.text = text;
+    comment.updatedAt = Date.now();
+    await comment.save();
+
+    res.redirect(`/post/${comment.postId}`);
+  } catch (error) {
+    console.log(error);
+    res.status(500).send('Internal Server Error');
+  }
+});
+
+
+//DELETE /comment/:commentId - delete a comment (admin for any comment, standard user for own only)
+router.delete('/comment/:commentId', async (req, res) => {
+  try {
+    if (!res.locals.loggedInUser) {
+      return res.status(401).send('Unauthorized. Please log in.');
+    }
+
+    const comment = await Comment.findById(req.params.commentId);
+    if (!comment) {
+      return res.status(404).send('Comment not found.');
+    }
+
+    const isAdmin = res.locals.loggedInUser.role === 'adminUser';
+    if (!isAdmin && !isCommentOwner(comment, res.locals.loggedInUser)) {
+      return res.status(403).send('Forbidden. You can only delete your own comments.');
+    }
+
+    await Comment.deleteOne({ _id: comment._id });
+    res.redirect(`/post/${comment.postId}`);
+  } catch (error) {
+    console.log(error);
+    res.status(500).send('Internal Server Error');
+  }
 });
 
 
