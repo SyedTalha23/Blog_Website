@@ -16,6 +16,16 @@
         <a href="/contact" class="<%= isActiveRoute('/contact', currentRoute) %>">Contact</a>
       </li>
 
+      <% if (loggedInUser && loggedInUser.role === 'adminUser') { %>
+        <li>
+          <a href="/admin/profile" class="<%= isActiveRoute('/admin/profile', currentRoute) %>">My Profile</a>
+        </li>
+      <% } else if (loggedInUser && loggedInUser.role === 'standardUser') { %>
+        <li>
+          <a href="/user/profile" class="<%= isActiveRoute('/user/profile', currentRoute) %>">My Profile</a>
+        </li>
+      <% } %>
+
       <!-- Login/Logout Dropdown -->
       <li class="dropdown-li">
         <% if (!loggedInUser) { %>

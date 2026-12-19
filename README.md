@@ -1,16 +1,20 @@
 # Blog Website (Node.js & MongoDB)
 
-A simple blog website built using Node.js, Express, MongoDB, and EJS.
-This project supports admin users, standard users, authentication, CRUD operations for posts, and basic pagination and search.
+A full-featured blog website built using Node.js, Express, MongoDB, and EJS.
+This project supports admin users, standard users, authentication, CRUD operations for blog posts, comments, upvote/downvote voting, and a dedicated Q&A section, along with pagination and search.
 
 ---
 
 ## Features
 
-- Admin and Standard User roles
-- JWT-based authentication using cookies
+- Admin and Standard User roles with distinct capabilities
+- JWT-based authentication using cookies (separate user models)
 - Create, edit, delete blog posts
+- Add, edit, delete comments on blog posts
+- Upvote and downvote posts (with toggle and duplicate-vote prevention)
 - Pagination and search functionality
+- Dedicated Q&A section (ask questions, post answers, edit/delete Q&A content)
+- **My Profile link on home page** — logged-in users see a role-based profile link in the navigation header (admins → `/admin/profile`, standard users → `/user/profile`)
 - EJS templating with layouts
 - MongoDB integration using Mongoose
 - Utility scripts for test data management
@@ -32,11 +36,81 @@ This project supports admin users, standard users, authentication, CRUD operatio
 
 ## Project Structure (High Level)
 
-- server/ – Backend logic (routes, models, config)
+- server/ – Backend logic (routes, models, config) including blog posts, comments, voting, and Q&A
 - views/ – EJS templates and layouts
 - public/ – Static assets (CSS, JS, images)
-- testDataUtilityScripts/ – Scripts for creating/deleting test data
+- testDataUtilityScripts/ – Scripts for creating/deleting test data (posts, questions, users)
 - cypress/ – UI automation suite
+
+---
+
+## User Roles: Guest, Standard User & Admin User
+
+The application supports three levels of access — unauthenticated guest viewers, standard users, and admin users:
+
+| Capability | Guest (no login) | Standard User | Admin User |
+|------------|-----------------|---------------|------------|
+| View home page & posts | ✅ | ✅ | ✅ |
+| View post details & comments | ✅ | ✅ | ✅ |
+| View About / Contact pages | ✅ | ✅ | ✅ |
+| Search posts | ✅ | ✅ | ✅ |
+| View Q&A questions & answers | ✅ | ✅ | ✅ |
+| Vote on posts | ❌ | ✅ | ✅ |
+| Comment on posts | ❌ | ✅ | ✅ |
+| Edit own comments | ❌ | ✅ | ✅ |
+| Delete any comment | ❌ | ❌ (own only) | ✅ |
+| View own profile from home page | ❌ | ✅ | ✅ |
+| Ask questions (Q&A) | ❌ | ✅ | ✅ |
+| Answer questions (Q&A) | ❌ | ✅ | ✅ |
+| Edit own Q&A content | ❌ | ✅ | ✅ |
+| Delete any Q&A content | ❌ | ❌ (own only) | ✅ |
+| Create blog posts | ❌ | ✅ | ✅ |
+| Edit/delete any post | ❌ | ❌ | ✅ |
+| Admin dashboard access | ❌ | ❌ | ✅ |
+
+### Guest Viewers (Public Access)
+
+Guests can browse the site without logging in. Publicly accessible pages include:
+- **Home page** — paginated list of blog posts
+- **Post detail pages** — full post content, comments, and vote counts
+- **About & Contact pages**
+- **Search** — find posts by keyword
+- **Q&A listing & question detail pages** — view questions and answers
+
+Guests cannot vote, comment, ask/answer questions, or create posts — those actions require logging in as a standard or admin user.
+
+---
+
+## User Roles: Admin vs Standard User
+
+The application supports two distinct logged-in user types, each with its own model, login route, dashboard, and layout:
+
+| Capability | Admin User | Standard User |
+|------------|-----------|---------------|
+| User model | `adminUser` | `standardUser` |
+| Login route | `/admin` | `/standardUser` |
+| Registration | Requires `ADMIN_REGISTRATION_SECRET` key | Open registration (no secret key) |
+| Dashboard | `/adminDashboard` | `/userDashboard` |
+| Layout | `admin.ejs` | `standardUser.ejs` |
+| View all posts | ✅ | ✅ |
+| Create blog posts | ✅ | ✅ |
+| Edit own posts | ✅ (admin only) | ❌ |
+| Delete any post | ✅ (admin only) | ❌ |
+| Vote on posts | ✅ | ✅ |
+| Comment on posts | ✅ | ✅ |
+| Edit own comments | ✅ | ✅ |
+| Delete any comment | ✅ (admin can delete any) | ❌ (own only) |
+| Ask questions (Q&A) | ✅ | ✅ |
+| Answer questions (Q&A) | ✅ | ✅ |
+| Edit own Q&A content | ✅ | ✅ |
+| Delete any Q&A content | ✅ (admin can delete any) | ❌ (own only) |
+
+### Key Differences
+
+- **Admin registration** is restricted by a secret key (`ADMIN_REGISTRATION_SECRET` in `.env`) to prevent unauthorized admin creation.
+- **Post management** (edit/delete) is admin-only — standard users can create posts but cannot edit or delete them.
+- **Comment/Q&A moderation** — admins can delete any comment or Q&A item; standard users can only edit/delete their own.
+- **Separate authentication** — each role uses its own Mongoose model and issues its own JWT with the corresponding role (`adminUser` or `standardUser`).
 
 ---
 
@@ -76,6 +150,14 @@ node testDataUtilityScripts/deleteAllPosts.js
 Create multiple posts:
 
 node testDataUtilityScripts/createMultiplePosts.js
+
+Delete all questions:
+
+node testDataUtilityScripts/deleteAllQuestions.js
+
+Create multiple questions:
+
+node testDataUtilityScripts/createMultipleQuestions.js
 
 (Similar scripts exist for creating and deleting admin and standard users.)
 

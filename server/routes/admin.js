@@ -2,7 +2,10 @@ const express = require('express');
 const router = express.Router();
 const Post = require('../models/Post');
 const Comment = require('../models/Comment');
+const Question = require('../models/Question');
+const Answer = require('../models/Answer');
 const adminUser = require('../models/adminUser');
+const standardUser = require('../models/standardUser');
 const bcrypt = require('bcrypt');
 const jwt = require('jsonwebtoken');
 
@@ -308,5 +311,93 @@ router.delete('/deletePost/:id', authMiddleware, requireRole('adminUser'), async
 
 
 
+
+// GET /admin/posts - list admin's own posts
+router.get('/admin/posts', authMiddleware, requireRole('adminUser'), async (req, res) => {
+  try {
+    const locals = {
+      title: 'My Posts',
+      description: 'Your blog posts',
+    };
+
+    const posts = await Post.find({ authorId: req.userId }).sort({ createdAt: -1 });
+
+    res.render('admin/posts', {
+      locals,
+      data: posts,
+      layout: adminLayout,
+    });
+  } catch (error) {
+    console.error(error);
+    res.status(500).send('Internal Server Error');
+  }
+});
+
+// GET /admin/comments - list admin's own comments
+router.get('/admin/comments', authMiddleware, requireRole('adminUser'), async (req, res) => {
+  try {
+    const locals = {
+      title: 'My Comments',
+      description: 'Your comments on blog posts',
+    };
+
+    const comments = await Comment.find({ userId: req.userId, userRole: 'adminUser' })
+      .sort({ createdAt: -1 });
+
+    res.render('admin/comments', {
+      locals,
+      data: comments,
+      layout: adminLayout,
+    });
+  } catch (error) {
+    console.error(error);
+    res.status(500).send('Internal Server Error');
+  }
+});
+
+// GET /admin/qa - list admin's questions and answers
+router.get('/admin/qa', authMiddleware, requireRole('adminUser'), async (req, res) => {
+  try {
+    const locals = {
+      title: 'My Q&A Activity',
+      description: 'Your questions and answers',
+    };
+
+    const questions = await Question.find({ userId: req.userId, userRole: 'adminUser' })
+      .sort({ createdAt: -1 });
+
+    const answers = await Answer.find({ userId: req.userId, userRole: 'adminUser' })
+      .sort({ createdAt: -1 });
+
+    res.render('admin/qa', {
+      locals,
+      questions,
+      answers,
+      layout: adminLayout,
+    });
+  } catch (error) {
+    console.error(error);
+    res.status(500).send('Internal Server Error');
+  }
+});
+
+// GET /admin/profile - admin's profile page
+router.get('/admin/profile', authMiddleware, requireRole('adminUser'), async (req, res) => {
+  try {
+    const locals = {
+      title: 'My Profile',
+      description: 'Your profile page',
+    };
+
+    res.render('admin/profile', {
+      locals,
+      user: res.locals.loggedInUser,
+      layout: adminLayout,
+    });
+  } catch (error) {
+    console.error(error);
+    res.status(500).send('Internal Server Error');
+  }
+});
 
 module.exports = router;

@@ -1,0 +1,19 @@
+<div class="admin-title">
+  <h2>My Comments</h2>
+</div>
+
+<ul class="admin-posts">
+  <% if (data && data.length > 0) { %>
+    <% data.forEach(comment => { %>
+      <li>
+        <a href="/post/<%= comment.postId %>">View Post &nearr;</a>
+        <div class="comment-text">
+          <strong><%= comment.username %></strong>: <%= comment.text %>
+        </div>
+        <span class="post-date"><%= new Date(comment.createdAt).toLocaleDateString() %></span>
+      </li>
+    <% }) %>
+  <% } else { %>
+    <li>You haven't made any comments yet.</li>
+  <% } %>
+</ul>

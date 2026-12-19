@@ -1,6 +1,9 @@
 const express = require('express');
 const router = express.Router();
 const Post = require('../models/Post');
+const Comment = require('../models/Comment');
+const Question = require('../models/Question');
+const Answer = require('../models/Answer');
 const adminUser = require('../models/adminUser');
 const standardUser = require('../models/standardUser');
 const bcrypt = require('bcrypt');
@@ -239,5 +242,93 @@ router.post('/standardUserAddPost', authMiddleware, requireRole('standardUser'),
 });
 
 
+
+// GET /user/posts - list standard user's own posts
+router.get('/user/posts', authMiddleware, requireRole('standardUser'), async (req, res) => {
+  try {
+    const locals = {
+      title: 'My Posts',
+      description: 'Your blog posts',
+    };
+
+    const posts = await Post.find({ authorId: req.userId }).sort({ createdAt: -1 });
+
+    res.render('standardUser/posts', {
+      locals,
+      data: posts,
+      layout: userLayout,
+    });
+  } catch (error) {
+    console.error(error);
+    res.status(500).send('Internal Server Error');
+  }
+});
+
+// GET /user/comments - list standard user's own comments
+router.get('/user/comments', authMiddleware, requireRole('standardUser'), async (req, res) => {
+  try {
+    const locals = {
+      title: 'My Comments',
+      description: 'Your comments on blog posts',
+    };
+
+    const comments = await Comment.find({ userId: req.userId, userRole: 'standardUser' })
+      .sort({ createdAt: -1 });
+
+    res.render('standardUser/comments', {
+      locals,
+      data: comments,
+      layout: userLayout,
+    });
+  } catch (error) {
+    console.error(error);
+    res.status(500).send('Internal Server Error');
+  }
+});
+
+// GET /user/qa - list standard user's questions and answers
+router.get('/user/qa', authMiddleware, requireRole('standardUser'), async (req, res) => {
+  try {
+    const locals = {
+      title: 'My Q&A Activity',
+      description: 'Your questions and answers',
+    };
+
+    const questions = await Question.find({ userId: req.userId, userRole: 'standardUser' })
+      .sort({ createdAt: -1 });
+
+    const answers = await Answer.find({ userId: req.userId, userRole: 'standardUser' })
+      .sort({ createdAt: -1 });
+
+    res.render('standardUser/qa', {
+      locals,
+      questions,
+      answers,
+      layout: userLayout,
+    });
+  } catch (error) {
+    console.error(error);
+    res.status(500).send('Internal Server Error');
+  }
+});
+
+// GET /user/profile - standard user's profile page
+router.get('/user/profile', authMiddleware, requireRole('standardUser'), async (req, res) => {
+  try {
+    const locals = {
+      title: 'My Profile',
+      description: 'Your profile page',
+    };
+
+    res.render('standardUser/profile', {
+      locals,
+      user: res.locals.loggedInUser,
+      layout: userLayout,
+    });
+  } catch (error) {
+    console.error(error);
+    res.status(500).send('Internal Server Error');
+  }
+});
 
 module.exports = router;

@@ -1,0 +1,19 @@
+<div class="admin-title">
+  <h2>My Posts</h2>
+  <a href="/standardUserAddPost" class="button">+ Add New</a>
+</div>
+
+<ul class="admin-posts">
+  <% if (data && data.length > 0) { %>
+    <% data.forEach(post => { %>
+      <li>
+        <a href="/post/<%= post._id %>">
+          <%= post.title %> &nearr;
+        </a>
+        <span class="post-date"><%= new Date(post.createdAt).toLocaleDateString() %></span>
+      </li>
+    <% }) %>
+  <% } else { %>
+    <li>You haven't created any posts yet.</li>
+  <% } %>
+</ul>

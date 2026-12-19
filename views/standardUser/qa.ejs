@@ -1,0 +1,34 @@
+<div class="admin-title">
+  <h2>My Q&A Activity</h2>
+</div>
+
+<% if (questions && questions.length > 0) { %>
+  <h3>My Questions</h3>
+  <ul class="admin-posts">
+    <% questions.forEach(question => { %>
+      <li>
+        <a href="/questions/<%= question._id %>">
+          <%= question.title %> &nearr;
+        </a>
+        <span class="post-date"><%= new Date(question.createdAt).toLocaleDateString() %></span>
+      </li>
+    <% }) %>
+  </ul>
+<% } else { %>
+  <p>You haven't asked any questions yet.</p>
+<% } %>
+
+<% if (answers && answers.length > 0) { %>
+  <h3>My Answers</h3>
+  <ul class="admin-posts">
+    <% answers.forEach(answer => { %>
+      <li>
+        <a href="/questions/<%= answer.questionId %>">View Question &nearr;</a>
+        <div class="comment-text"><%= answer.text %></div>
+        <span class="post-date"><%= new Date(answer.createdAt).toLocaleDateString() %></span>
+      </li>
+    <% }) %>
+  </ul>
+<% } else { %>
+  <p>You haven't answered any questions yet.</p>
+<% } %>
