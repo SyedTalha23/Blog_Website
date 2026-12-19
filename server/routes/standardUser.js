@@ -1,6 +1,7 @@
 const express = require('express');
 const router = express.Router();
 const Post = require('../models/Post');
+const adminUser = require('../models/adminUser');
 const standardUser = require('../models/standardUser');
 const bcrypt = require('bcrypt');
 const jwt = require('jsonwebtoken');
