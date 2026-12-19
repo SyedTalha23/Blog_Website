@@ -33,17 +33,19 @@ Then("I should see the full post content", () => {
   cy.get(".article-body").should("be.visible").and("not.be.empty");
 });
 
-When("I click on the 'Next Page'", () => {
-  homePage.getNextPageButton().click();
+When("I click on the {string}", (linkName) => {
+  if (linkName === 'Next Page') {
+    homePage.getNextPageButton().click();
+  } else if (linkName === 'About') {
+    homePage.getAboutButton().click();
+  } else if (linkName === 'Contact') {
+    homePage.getContactButton().click();
+  }
 });
 
 Then("I should see second page of blog posts", () => {
   cy.url().should("include", "/?page=2");
   homePage.getBlogsList().first().should("be.visible").and("not.be.empty");
-});
-
-When("I click on the 'About'", () => {
-  homePage.getAboutButton().click();
 });
 
 Then("I should see About page of blog website with proper information", () => {
@@ -52,38 +54,30 @@ Then("I should see About page of blog website with proper information", () => {
   cy.get("body > div.container > main > div").should("contain","our mission is to inspire, inform, and empower our readers through high-quality content that sparks curiosity, fosters learning, and promotes meaningful dialogue. Whether you're a seasoned professional, a curious learner, or someone looking for inspiration, we strive to provide content that resonates with you and adds value to your life.");
 });
 
-When("I click on the 'Contact'", () => {
-  homePage.getContactButton().click();
-});
-
 Then("I should see Contact page of blog website with proper information", () => {
   cy.get("body > div.container > main > main > section").should("contain","Get in Touch");
   cy.get("body > div.container > main > header").should("contain","Contact Us");
 });
 
-When("I search for a post with keyword 'mongoose'", () => {
+When("I search for a post with keyword {string}", (keyword) => {
   homePage.getSearchButton().click();
-  homePage.getSearchInput().clear().type("mongoose");
+  homePage.getSearchInput().clear().type(keyword);
   homePage.getSearchSubmitButton().click();
 });
 
-Then("I should see posts related to 'mongoose'", () => {
+Then("I should see posts related to {string}", (keyword) => {
   cy.url().should("include", "search");
-  cy.get("body > div.container > main > section > ul").should("contain","Mongoose");
+  cy.get("body > div.container > main > section > ul")
+    .contains(new RegExp(keyword, 'i'))
+    .should("be.visible");
 });
 
-Then("I should be open the posts related to 'mongoose'", () => {
-  cy.contains("Mongoose").click();
+Then("I should be open the posts related to {string}", (keyword) => {
+  cy.contains(new RegExp(keyword, 'i')).click();
   cy.get(".article-body").should("contain","Mastering MongoDB with Node.js and Mongoose is an important step toward building modern, data-driven applications.");
 });
 
-When("I search for a post with keyword 'randomnonsense'", () => {
-  homePage.getSearchButton().click();
-  homePage.getSearchInput().clear().type("randomnonsense");
-  homePage.getSearchSubmitButton().click();
-});
-
-Then("I should see a message saying 'No results found'", () => {
+Then("I should see a message saying {string}", (message) => {
   cy.url().should("include", "search");
-  cy.get(".articles").contains("No results found").should("be.visible");
+  cy.get(".articles").contains(message).should("be.visible");
 });
