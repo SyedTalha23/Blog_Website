@@ -1,0 +1,141 @@
+<a href="/questions" class="qa-back-link">&larr; Back to Questions</a>
+
+<%
+  const isQuestionOwner = loggedInUser && (
+    question.userId && question.userRole
+      ? (question.userId.toString() === loggedInUser.id && question.userRole === loggedInUser.role)
+      : false
+  );
+  const canDeleteQuestion = loggedInUser && (loggedInUser.role === 'adminUser' || isQuestionOwner);
+%>
+
+<div class="question-detail">
+  <div class="question-display">
+    <h1 class="article-title"><%= question.title %></h1>
+    <p class="article-meta">
+      Asked by <strong><%= question.username %></strong>
+      &middot; <%= question.createdAt.toLocaleString() %>
+      <% if (question.updatedAt) { %>
+        (edited <%= question.updatedAt.toLocaleString() %>)
+      <% } %>
+    </p>
+  </div>
+
+  <% if (isQuestionOwner) { %>
+    <form
+      action="/questions/<%= question._id %>?_method=PUT"
+      method="POST"
+      class="comment-edit-form question-edit-form"
+      hidden
+    >
+      <label for="edit-question-title"><b>Question</b></label>
+      <input
+        type="text"
+        id="edit-question-title"
+        name="title"
+        value="<%= question.title %>"
+        required
+      >
+      <button type="submit" class="btn comment-action-btn">Save</button>
+    </form>
+  <% } %>
+
+  <% if (isQuestionOwner || canDeleteQuestion) { %>
+    <div class="comment-actions question-actions">
+      <% if (isQuestionOwner) { %>
+        <button
+          type="button"
+          class="btn comment-action-btn question-edit-toggle"
+          aria-expanded="false"
+        >Edit</button>
+      <% } %>
+      <% if (canDeleteQuestion) { %>
+        <form
+          action="/questions/<%= question._id %>?_method=DELETE"
+          method="POST"
+          class="comment-delete-form"
+        >
+          <button type="submit" class="btn btn-delete comment-action-btn">Delete</button>
+        </form>
+      <% } %>
+    </div>
+  <% } %>
+</div>
+
+<section class="comments-section answers-section">
+  <h2 class="comments-heading">Answers (<%= answers.length %>)</h2>
+
+  <% if (loggedInUser) { %>
+    <form action="/questions/<%= question._id %>/answers" method="POST" class="comment-form answer-form">
+      <label for="answer-input">Post an answer as <strong><%= loggedInUser.username %></strong></label>
+      <textarea
+        id="answer-input"
+        name="answer"
+        rows="4"
+        placeholder="Write your answer..."
+        required
+      ></textarea>
+      <button type="submit" class="btn">Post Answer</button>
+    </form>
+  <% } else { %>
+    <p class="comment-login-prompt">
+      Please <a href="/standardUser">log in as a user</a> or <a href="/admin">log in as an admin</a> to answer this question.
+    </p>
+  <% } %>
+
+  <% if (answers.length === 0) { %>
+    <p class="no-comments">No answers yet. Be the first to help out!</p>
+  <% } else { %>
+    <ul class="comments-list answers-list">
+      <% answers.forEach(answer => {
+        const isAnswerOwner = loggedInUser && (
+          answer.userId && answer.userRole
+            ? (answer.userId.toString() === loggedInUser.id && answer.userRole === loggedInUser.role)
+            : false
+        );
+        const canDeleteAnswer = loggedInUser && (loggedInUser.role === 'adminUser' || isAnswerOwner);
+      %>
+        <li class="comment-item answer-item">
+          <div class="comment-header">
+            <span class="comment-author"><%= answer.username %></span>
+            <span class="comment-date">
+              <%= answer.createdAt.toLocaleString() %><% if (answer.updatedAt) { %> (edited)<% } %>
+            </span>
+          </div>
+          <p class="comment-text answer-text"><%= answer.text %></p>
+          <% if (isAnswerOwner) { %>
+            <form
+              action="/answers/<%= answer._id %>?_method=PUT"
+              method="POST"
+              class="comment-edit-form answer-edit-form"
+              hidden
+            >
+              <textarea name="answer" rows="3" required><%= answer.text %></textarea>
+              <button type="submit" class="btn comment-action-btn">Save</button>
+            </form>
+          <% } %>
+          <% if (isAnswerOwner || canDeleteAnswer) { %>
+            <div class="comment-actions">
+              <% if (isAnswerOwner) { %>
+                <button
+                  type="button"
+                  class="btn comment-action-btn answer-edit-toggle"
+                  aria-expanded="false"
+                >Edit</button>
+              <% } %>
+              <% if (canDeleteAnswer) { %>
+                <form
+                  action="/answers/<%= answer._id %>?_method=DELETE"
+                  method="POST"
+                  class="comment-delete-form"
+                >
+                  <button type="submit" class="btn btn-delete comment-action-btn">Delete</button>
+                </form>
+              <% } %>
+            </div>
+          <% } %>
+        </li>
+      <% }) %>
+    </ul>
+  <% } %>
+</section>

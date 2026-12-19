@@ -68,6 +68,7 @@ app.locals.isActiveRoute = isActiveRoute;
 app.use('/', require('./server/routes/main'));
 app.use('/', require('./server/routes/admin'));
 app.use('/', require('./server/routes/standardUser'));
+app.use('/', require('./server/routes/qa'));
 app.listen(PORT, ()=> {
   console.log(`App listening on port ${PORT}`);
 });

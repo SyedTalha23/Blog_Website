@@ -65,28 +65,34 @@ document.addEventListener('DOMContentLoaded', function() {
   addFormValidation('adminRegisterForm', 'username', 'password', 'errorMsg');
   addFormValidation('standardUserRegisterForm', 'standardUsername', 'standardUserPassword', 'standardUserErrorMsg');
 
-  // inline comment edit toggle
-  document.querySelectorAll('.comment-edit-toggle').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const commentItem = btn.closest('.comment-item');
-      const commentText = commentItem && commentItem.querySelector('.comment-text');
-      const editForm = commentItem && commentItem.querySelector('.comment-edit-form');
-      if (!editForm) return;
+  // inline edit toggle helper for comments, answers, and questions
+  function attachInlineEditToggle(toggleSelector, containerSelector, displaySelector, formSelector, focusSelector) {
+    document.querySelectorAll(toggleSelector).forEach(btn => {
+      btn.addEventListener('click', () => {
+        const container = btn.closest(containerSelector);
+        const displayEl = container && container.querySelector(displaySelector);
+        const editForm = container && container.querySelector(formSelector);
+        if (!editForm) return;
 
-      const isHidden = editForm.hasAttribute('hidden');
-      if (isHidden) {
-        if (commentText) commentText.setAttribute('hidden', '');
-        editForm.removeAttribute('hidden');
-        btn.textContent = 'Cancel';
-        btn.setAttribute('aria-expanded', 'true');
-        const textarea = editForm.querySelector('textarea');
-        if (textarea) textarea.focus();
-      } else {
-        editForm.setAttribute('hidden', '');
-        if (commentText) commentText.removeAttribute('hidden');
-        btn.textContent = 'Edit';
-        btn.setAttribute('aria-expanded', 'false');
-      }
+        const isHidden = editForm.hasAttribute('hidden');
+        if (isHidden) {
+          if (displayEl) displayEl.setAttribute('hidden', '');
+          editForm.removeAttribute('hidden');
+          btn.textContent = 'Cancel';
+          btn.setAttribute('aria-expanded', 'true');
+          const field = editForm.querySelector(focusSelector);
+          if (field) field.focus();
+        } else {
+          editForm.setAttribute('hidden', '');
+          if (displayEl) displayEl.removeAttribute('hidden');
+          btn.textContent = 'Edit';
+          btn.setAttribute('aria-expanded', 'false');
+        }
+      });
     });
-  });
+  }
+
+  attachInlineEditToggle('.comment-edit-toggle', '.comment-item', '.comment-text', '.comment-edit-form', 'textarea');
+  attachInlineEditToggle('.answer-edit-toggle', '.answer-item', '.answer-text', '.answer-edit-form', 'textarea');
+  attachInlineEditToggle('.question-edit-toggle', '.question-detail', '.question-display', '.question-edit-form', 'input, textarea');
 });

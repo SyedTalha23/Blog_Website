@@ -1,0 +1,21 @@
+<a href="/questions" class="qa-back-link">&larr; Back to Questions</a>
+
+<div class="admin-title">
+  <h1>Ask a Question</h1>
+</div>
+
+<form action="/questions" method="POST" class="qa-ask-form">
+  <label for="question-title"><b>Question</b></label>
+  <input
+    type="text"
+    id="question-title"
+    name="title"
+    placeholder="What would you like to ask?"
+    required
+  >
+
+  <div class="qa-form-actions">
+    <button type="submit" class="btn">Post Question</button>
+    <a href="/questions" class="qa-cancel-link">Cancel</a>
+  </div>
+</form>

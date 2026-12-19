@@ -1,0 +1,47 @@
+<div class="qa-header">
+  <div>
+    <h1 class="qa-title">Questions &amp; Answers</h1>
+    <p class="qa-subtitle">Ask a question or help others by sharing your answer.</p>
+  </div>
+  <% if (loggedInUser) { %>
+    <a href="/questions/ask" class="btn qa-ask-btn">+ Ask Question</a>
+  <% } %>
+</div>
+
+<% if (!loggedInUser) { %>
+  <p class="comment-login-prompt">
+    Please <a href="/standardUser">log in as a user</a> or <a href="/admin">log in as an admin</a> to ask a question or post an answer.
+  </p>
+<% } %>
+
+<section class="articles qa-list-section">
+  <% if (questions.length === 0) { %>
+    <p class="no-results">No questions yet. Be the first to ask one!</p>
+  <% } else { %>
+    <ul class="article-ul">
+      <% questions.forEach(question => { %>
+        <li>
+          <a href="/questions/<%= question._id %>">
+            <div class="article-list__info">
+              <span><%= question.title %></span>
+              <span class="article-list__author">
+                Asked by <%= question.username %>
+                &middot; <%= question.answerCount %> <%= question.answerCount === 1 ? 'answer' : 'answers' %>
+              </span>
+            </div>
+            <span class="article-list__date"><%= question.createdAt.toDateString() %></span>
+          </a>
+        </li>
+      <% }) %>
+    </ul>
+
+    <div class="qa-pagination">
+      <% if (current > 1) { %>
+        <a href="/questions?page=<%= current - 1 %>" class="pagination">&lt; Previous page</a>
+      <% } %>
+      <% if (nextPage !== null) { %>
+        <a href="/questions?page=<%= nextPage %>" class="pagination qa-pagination__next">Next Page &gt;</a>
+      <% } %>
+    </div>
+  <% } %>
+</section>
