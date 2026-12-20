@@ -65,7 +65,7 @@ The application supports three levels of access — unauthenticated guest viewer
 | Edit own Q&A content | ❌ | ✅ | ✅ |
 | Delete any Q&A content | ❌ | ❌ (own only) | ✅ |
 | Create blog posts | ❌ | ✅ | ✅ |
-| Edit/delete any post | ❌ | ❌ | ✅ |
+| Edit/delete any post | ❌ | ✅ (own only) | ✅ |
 | Admin dashboard access | ❌ | ❌ | ✅ |
 
 ### Guest Viewers (Public Access)
@@ -94,7 +94,7 @@ The application supports two distinct logged-in user types, each with its own mo
 | Layout | `admin.ejs` | `standardUser.ejs` |
 | View all posts | ✅ | ✅ |
 | Create blog posts | ✅ | ✅ |
-| Edit own posts | ✅ (admin only) | ❌ |
+| Edit own posts | ✅ (any post) | ✅ (own only, dashboard button disabled for others) |
 | Delete any post | ✅ (admin only) | ❌ |
 | Vote on posts | ✅ | ✅ |
 | Comment on posts | ✅ | ✅ |
@@ -108,7 +108,7 @@ The application supports two distinct logged-in user types, each with its own mo
 ### Key Differences
 
 - **Admin registration** is restricted by a secret key (`ADMIN_REGISTRATION_SECRET` in `.env`) to prevent unauthorized admin creation.
-- **Post management** (edit/delete) is admin-only — standard users can create posts but cannot edit or delete them.
+- **Post management** — admins can edit/delete any post; standard users can edit/delete their own posts only
 - **Comment/Q&A moderation** — admins can delete any comment or Q&A item; standard users can only edit/delete their own.
 - **Separate authentication** — each role uses its own Mongoose model and issues its own JWT with the corresponding role (`adminUser` or `standardUser`).
 

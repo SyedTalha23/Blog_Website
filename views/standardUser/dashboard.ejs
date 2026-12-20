@@ -12,6 +12,14 @@
         <%= post.title %> &nearr;
       </a>
 
+      <div class="admin-post-controls">
+        <% if (post.authorId && post.authorId.toString() === currentUserId.toString()) { %>
+          <a href="/user/editPost/<%= post._id %>" class="btn">Edit</a>
+        <% } else { %>
+          <a href="#" class="btn" style="opacity: 0.5; pointer-events: none; cursor: not-allowed;">Edit</a>
+        <% } %>
+      </div>
+
     </li>
 
   <% }) %>

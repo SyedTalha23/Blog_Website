@@ -150,7 +150,7 @@ router.post('/standardUserRegister', async (req, res) => {
 
     try {
       const user = await standardUser.create({ username, password: hashedPassword });
-      res.status(201).json({ message: 'User Created'});
+      res.render('standardUser/register-success', { locals: { title: 'Registration Successful', description: 'Your account has been created successfully.' }, layout: userLayout });
 
 
     } catch (error) {
@@ -186,6 +186,7 @@ router.get(
       res.render('standardUser/dashboard', {
         locals,
         data,
+        currentUserId: req.userId,
         layout: userLayout
       });
     } catch (error) {
@@ -258,6 +259,63 @@ router.get('/user/posts', authMiddleware, requireRole('standardUser'), async (re
       data: posts,
       layout: userLayout,
     });
+  } catch (error) {
+    console.error(error);
+    res.status(500).send('Internal Server Error');
+  }
+});
+
+// GET /user/editPost/:id - display the post editing page for standard user (own posts only)
+router.get('/user/editPost/:id', authMiddleware, requireRole('standardUser'), async (req, res) => {
+  try {
+    const post = await Post.findOne({ _id: req.params.id });
+
+    if (!post) {
+      return res.status(404).send('Post not found');
+    }
+
+    // Standard users can only edit their own posts
+    if (post.authorId.toString() !== req.userId) {
+      return res.status(403).send('Forbidden: You can only edit your own posts');
+    }
+
+    const locals = {
+      title: 'Edit Post',
+      description: 'Edit your blog post',
+    };
+
+    res.render('standardUser/editPost', {
+      locals,
+      data: post,
+      layout: userLayout,
+    });
+  } catch (error) {
+    console.error(error);
+    res.status(500).send('Internal Server Error');
+  }
+});
+
+// PUT /user/editPost/:id - save the edited post for standard user (own posts only)
+router.put('/user/editPost/:id', authMiddleware, requireRole('standardUser'), async (req, res) => {
+  try {
+    const post = await Post.findOne({ _id: req.params.id });
+
+    if (!post) {
+      return res.status(404).send('Post not found');
+    }
+
+    // Standard users can only edit their own posts
+    if (post.authorId.toString() !== req.userId) {
+      return res.status(403).send('Forbidden: You can only edit your own posts');
+    }
+
+    await Post.findByIdAndUpdate(req.params.id, {
+      title: req.body.title,
+      body: req.body.body,
+      updatedAt: Date.now(),
+    });
+
+    res.redirect('/userDashboard');
   } catch (error) {
     console.error(error);
     res.status(500).send('Internal Server Error');

@@ -166,7 +166,7 @@ router.post('/adminRegister', async (req, res) => {
         password: hashedPassword
       });
 
-      res.status(201).json({ message: 'Admin user created'});
+      res.render('admin/admin-register-success', { locals: { title: 'Admin Registration Successful', description: 'Your admin account has been created successfully.' }, layout: adminLayout });
     } catch (error) {
       if (error.code === 11000) {
         return res.status(409).json({ message: 'Username already in use' });
