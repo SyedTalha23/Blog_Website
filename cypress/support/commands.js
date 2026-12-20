@@ -23,3 +23,11 @@
 //
 // -- This will overwrite an existing command --
 // Cypress.Commands.overwrite('visit', (originalFn, url, options) => { ... })
+
+
+Cypress.Commands.add('conditionalWait', (ms) => {
+    // cy.log("SKIP_WAITS value:", Cypress.env('SKIP_WAITS'));
+    if (Cypress.env('SKIP_WAITS') == false) {
+        cy.wait(ms);
+    }
+});

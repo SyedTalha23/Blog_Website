@@ -3,6 +3,8 @@ const createBundler = require("@bahmutov/cypress-esbuild-preprocessor");
 const { addCucumberPreprocessorPlugin } = require("@badeball/cypress-cucumber-preprocessor");
 const { createEsbuildPlugin } = require("@badeball/cypress-cucumber-preprocessor/esbuild");
 const allureWriter = require('@shelex/cypress-allure-plugin/writer');
+const fs = require("fs");
+const path = require("path");
 
 
 const { seedPosts } = require("./testDataUtilityScripts/createMultiplePosts");
@@ -22,6 +24,20 @@ module.exports = defineConfig({
       on("task", {
         createMultiplePosts() {
           return seedPosts();
+        },
+      });
+
+      // Task to read ADMIN_REGISTRATION_SECRET from .env file
+      on("task", {
+        readEnvSecret() {
+          try {
+            const envPath = path.resolve(__dirname, ".env");
+            const envContent = fs.readFileSync(envPath, "utf8");
+            const envMatch = envContent.match(/^ADMIN_REGISTRATION_SECRET=(.*)$/m);
+            return envMatch ? envMatch[1].trim() : null;
+          } catch (e) {
+            return null;
+          }
         },
       });
 
@@ -47,7 +63,8 @@ module.exports = defineConfig({
     },
     env: {
       allureReuseAfterSpec: true,
-      allure: true
+      allure: true,
+      SKIP_WAITS: true
     }
 
   },
