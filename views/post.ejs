@@ -8,6 +8,15 @@
 </p>
 <article class="article-body"><%= data.body %></article>
 
+<% if (loggedInUser && currentUserId) { %>
+  <% const canEdit = (currentUserRole === 'adminUser') || (data.authorId && data.authorId.toString() === currentUserId); %>
+  <% if (canEdit) { %>
+    <div class="admin-post-controls">
+      <a href="/<%= currentUserRole === 'adminUser' ? 'editPost' : 'user/editPost' %>/<%= data._id %>" class="btn">Edit</a>
+    </div>
+  <% } %>
+<% } %>
+
 <div class="post-votes">
   <% if (loggedInUser) { %>
     <form action="/post/<%= data._id %>/vote" method="POST" class="vote-form">

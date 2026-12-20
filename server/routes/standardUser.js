@@ -181,7 +181,7 @@ router.get(
         description: 'Blog created with NodeJs, Express & MongoDb.'
       };
 
-      const data = await Post.find();
+      const data = await Post.find().sort({ createdAt: -1 });
 
       res.render('standardUser/dashboard', {
         locals,
@@ -315,7 +315,7 @@ router.put('/user/editPost/:id', authMiddleware, requireRole('standardUser'), as
       updatedAt: Date.now(),
     });
 
-    res.redirect('/userDashboard');
+    res.redirect(`/post/${req.params.id}`);
   } catch (error) {
     console.error(error);
     res.status(500).send('Internal Server Error');

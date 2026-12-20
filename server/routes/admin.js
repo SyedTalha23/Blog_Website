@@ -189,7 +189,7 @@ router.get('/adminDashboard', authMiddleware, requireRole('adminUser'), async (r
       description: 'Simple Blog created with NodeJs, Express & MongoDb.'
     };
 
-    const data = await Post.find();
+    const data = await Post.find().sort({ createdAt: -1 });
 
     res.render('admin/dashboard', {
       locals,
@@ -283,7 +283,7 @@ router.put('/editPost/:id', authMiddleware, requireRole('adminUser'), async (req
       updatedAt: Date.now()
     });
 
-    res.redirect('/adminDashboard');
+    res.redirect(`/post/${req.params.id}`);
 
   } catch (error) {
     console.error(error);

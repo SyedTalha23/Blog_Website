@@ -56,6 +56,9 @@ router.get('/post/:id', async (req, res) => {
     const upvotes = data.upvotes || [];
     const downvotes = data.downvotes || [];
     const loggedInUser = res.locals.loggedInUser;
+    const currentUserId = loggedInUser ? loggedInUser.id : null;
+    const currentUserRole = loggedInUser ? loggedInUser.role : null;
+
     let userVote = null;
     if (loggedInUser) {
       if (upvotes.some(v => v.userId.toString() === loggedInUser.id && v.userRole === loggedInUser.role)) {
@@ -68,16 +71,20 @@ router.get('/post/:id', async (req, res) => {
     const locals = {
       title: data.title,
       description: "Simple Blog created with NodeJs, Express & MongoDb.",
-    }
+      currentUserId,
+      currentUserRole
+    };
 
-    res.render('post', { 
+    res.render('post', {
       locals,
       data,
       comments,
       upvoteCount: upvotes.length,
       downvoteCount: downvotes.length,
       userVote,
-      currentRoute: `/post/${slug}`
+      currentRoute: `/post/${slug}`,
+      currentUserId,
+      currentUserRole
     });
   } catch (error) {
     console.log(error);
