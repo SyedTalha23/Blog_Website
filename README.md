@@ -122,7 +122,8 @@ MONGODB_URI=your_mongodb_connection_string
 JWT_SECRET=your_jwt_secret  
 SESSION_SECRET=your_session_secret  
 ADMIN_REGISTRATION_SECRET=admin_reg_secret
-
+NODE_ENV=development/production
+PORT=your_port_default_will_be_5000
 ---
 
 ## Running the Project
@@ -165,21 +166,16 @@ node testDataUtilityScripts/createMultipleQuestions.js
 
 ## Notes
 
-This project started from a Node.js blog tutorial and has been extended by me with custom features and improvements.
-This project is intended for:
-- Learning full stack web development using Node.js
-- QA / SDET automation practice using a real-world application
-
----
-
-## Notes
-
 This project started from a Node.js blog tutorial and the original application has been extended and enhanced by Syed Talha Ahmed with:
 - Custom features and improvements to the blog application
 - Additional refinements to existing functionality
 - A complete Cypress UI automation test suite implemented using BDD Cucumber
 - Page Object Model–based test architecture
 - Reusable step definitions and test utilities for realistic SDET practice
+
+This project is intended for:
+- Learning full stack web development using Node.js
+- QA / SDET automation practice using a real-world application
 
 ## Purpose of this Project
 
