@@ -1,12 +1,12 @@
+
 #!/usr/bin/env bash
 # =============================================================================
 # Run Cypress feature files sequentially in headless Chrome
 # Cypress closes after each feature file and starts fresh for the next
 # =============================================================================
 
-set -e
-
-WORKSPACE_ROOT="/c/Workspace/Blog Website with Cypress Web Automation/Blog_Website"
+# Dynamically resolve the project root from this script's location
+WORKSPACE_ROOT="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 
 SPECS=(
     "cypress/e2e/guest user/home/home.feature"
@@ -14,7 +14,7 @@ SPECS=(
     "cypress/e2e/admin user/adminUser.feature"
 )
 
-cd "$WORKSPACE_ROOT"
+cd "$WORKSPACE_ROOT" || exit 1
 
 OVERALL_SUCCESS=0
 
@@ -23,22 +23,20 @@ for SPEC in "${SPECS[@]}"; do
     echo "Running: $SPEC"
     echo "=============================================="
 
-    npx cypress run --spec "$SPEC" --browser chrome --headless
-    EXIT_CODE=$?
-
-    if [ $EXIT_CODE -eq 0 ]; then
+    if npx cypress run --spec "$SPEC" --browser electron --headless; then
         echo "PASSED: $SPEC"
     else
+        EXIT_CODE=$?
         echo "FAILED: $SPEC (exit code: $EXIT_CODE)"
         OVERALL_SUCCESS=1
     fi
 
-    # npx cypress run exits automatically after each spec,
-    # so the next iteration starts a fresh Cypress instance.
+    echo
 done
 
 echo "=============================================="
-if [ $OVERALL_SUCCESS -eq 0 ]; then
+
+if [ "$OVERALL_SUCCESS" -eq 0 ]; then
     echo "ALL TESTS PASSED"
     exit 0
 else

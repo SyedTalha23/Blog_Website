@@ -184,4 +184,24 @@ This project is intended for:
 - Hands-on SDET automation practice using a real-world application
 - Demonstrating Cypress + Cucumber (BDD) automation skills in a production-like setup
 
+## Commonly used commands
+
+npm run dev
+- To run blog application with nodemon for devlopment.
+- It automatically restarts application when files change.
+
+npm run start
+- To run blog application with node
+- It does not automatically restarts application when files change.
+
+./run-tests.sh
+- Bash script to run Cypress WEB automation tests in headless mode using electron browser
+
+npm run allure:generate
+- To generate allure report after the test exection
+
+npm run allure:open
+- To open the generated allure report
+
+
 
