@@ -11,6 +11,30 @@ pipeline {
     }
 
     stages {
+        stage('Test Email Notification') {
+            steps {
+                withCredentials([
+                    string(
+                        credentialsId: 'JENKINS_EMAIL_RECIPIENT',
+                        variable: 'EMAIL_RECIPIENT'
+                    )
+                ]) {
+                    emailext(
+                        to: "${EMAIL_RECIPIENT}",
+                        subject: "Jenkins SMTP Test - ${env.JOB_NAME} #${env.BUILD_NUMBER}",
+                        mimeType: 'text/html',
+                        body: """
+                            <h2>Jenkins Email Test Successful</h2>
+                            <p>Jenkins successfully sent this email through Gmail SMTP.</p>
+                            <p><b>Job:</b> ${env.JOB_NAME}</p>
+                            <p><b>Build:</b> #${env.BUILD_NUMBER}</p>
+                            <p><b>Build URL:</b> <a href="${env.BUILD_URL}">${env.BUILD_URL}</a></p>
+                        """
+                    )
+                }
+            }
+        }
+
         stage('Install Dependencies') {
             steps {
                 bat 'npm ci'
