@@ -13,6 +13,13 @@ pipeline {
             }
         }
 
+        stage('Clean Previous Test Results') {
+            steps {
+                bat 'if exist allure-results rmdir /s /q allure-results'
+                bat 'if exist allure-report rmdir /s /q allure-report'
+            }
+        }
+
         stage('Run Cypress Tests') {
             steps {
                 withCredentials([

@@ -217,5 +217,8 @@ npm run allure:generate
 npm run allure:open
 - To open the generated allure report
 
+npx http-server -p 8000
+- To host http server serving allure report, cd into the report folder containing index.html then run the command
+
 
 
