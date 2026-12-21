@@ -50,17 +50,11 @@ pipeline {
                         bat 'npm run allure:generate'
                     }
 
-                    // Create the Allure ZIP using Git Bash.
+                    // Create and verify the Allure ZIP using Git Bash.
                     if (fileExists('allure-report')) {
                         catchError(buildResult: 'UNSTABLE', stageResult: 'UNSTABLE') {
                             bat '''
-                                "C:\\Program Files\\Git\\bin\\bash.exe" -c "
-                                    set -e
-                                    tar -a -c -f allure-report.zip -C allure-report .
-                                    test -s allure-report.zip
-                                    ls -lh allure-report.zip
-                                    echo 'Allure ZIP successfully created.'
-                                "
+                                "C:\\Program Files\\Git\\bin\\bash.exe" -c "tar -a -c -f allure-report.zip -C allure-report . && test -s allure-report.zip && ls -lh allure-report.zip && echo Allure ZIP successfully created"
                             '''
                         }
                     } else {
