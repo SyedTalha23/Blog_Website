@@ -22,6 +22,7 @@ pipeline {
                 bat 'if exist allure-results rmdir /s /q allure-results'
                 bat 'if exist allure-report rmdir /s /q allure-report'
                 bat 'if exist allure-report.zip del /q allure-report.zip'
+                bat 'if exist attachment-test.txt del /q attachment-test.txt'
             }
         }
 
@@ -44,7 +45,7 @@ pipeline {
             script {
                 if (fileExists('allure-results')) {
 
-                    // Publish the Allure report in Jenkins first.
+                    // Publish Allure report in Jenkins.
                     catchError(buildResult: 'UNSTABLE', stageResult: 'UNSTABLE') {
                         allure([
                             includeProperties: false,
@@ -53,12 +54,12 @@ pipeline {
                         ])
                     }
 
-                    // Regenerate the standalone HTML report after publishing.
+                    // Generate standalone HTML report.
                     catchError(buildResult: 'UNSTABLE', stageResult: 'UNSTABLE') {
                         bat 'npm run allure:generate'
                     }
 
-                    // Create ZIP after Allure publishing and report generation.
+                    // Create Allure ZIP.
                     if (fileExists('allure-report')) {
                         catchError(buildResult: 'UNSTABLE', stageResult: 'UNSTABLE') {
                             bat '"C:\\Program Files\\Git\\bin\\bash.exe" -c "tar -a -c -f allure-report.zip -C allure-report . && test -s allure-report.zip && ls -lh allure-report.zip && echo Allure ZIP successfully created"'
@@ -85,7 +86,10 @@ pipeline {
                 echo 'Checking ZIP after artifact archiving...'
                 bat 'if exist allure-report.zip (dir /a allure-report.zip) else (echo ERROR: ZIP NOT FOUND & exit /b 1)'
 
-                // Send build notification.
+                // Create a small attachment for diagnosis.
+                bat 'echo Jenkins attachment test > attachment-test.txt'
+
+                // Send email with the small test attachment.
                 withCredentials([
                     string(
                         credentialsId: 'JENKINS_EMAIL_RECIPIENT',
@@ -98,11 +102,11 @@ pipeline {
                         to: env.EMAIL_RECIPIENT,
                         subject: "${buildResult}: ${env.JOB_NAME} - Build #${env.BUILD_NUMBER}",
                         mimeType: 'text/html',
-                        // attachmentsPattern: 'allure-report.zip',
+                        attachmentsPattern: 'attachment-test.txt',
                         body: """
                             <html>
                             <body>
-                                <h2>Jenkins Build Notification</h2>
+                                <h2>Jenkins Attachment Test</h2>
 
                                 <p><b>Job:</b> ${env.JOB_NAME}</p>
                                 <p><b>Build Number:</b> #${env.BUILD_NUMBER}</p>
@@ -123,10 +127,7 @@ pipeline {
                                     </a>
                                 </p>
 
-                                <p>
-                                    The Allure HTML report is attached as
-                                    <b>allure-report.zip</b>, if report generation succeeded.
-                                </p>
+                                <p>This email includes a small attachment test file.</p>
 
                                 <hr>
 
