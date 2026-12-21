@@ -10,7 +10,8 @@
     "cy:open": "cypress open",
     "cy:run": "cypress run",
     "allure:generate": "allure generate allure-results --clean -o allure-report",
-    "allure:open": "allure open allure-report"
+    "allure:open": "allure open allure-report",
+    "report:simple": "node scripts/generate-simple-report.js"
   },
   "keywords": [],
   "author": "",

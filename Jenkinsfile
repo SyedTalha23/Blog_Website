@@ -21,7 +21,7 @@ pipeline {
             steps {
                 bat 'if exist allure-results rmdir /s /q allure-results'
                 bat 'if exist allure-report rmdir /s /q allure-report'
-                bat 'if exist allure-report.zip del /q allure-report.zip'
+                bat 'if exist simple-report.html del /q simple-report.html'
             }
         }
 
@@ -44,7 +44,7 @@ pipeline {
             script {
                 if (fileExists('allure-results')) {
 
-                    // Publish Allure report in Jenkins.
+                    // Publish Allure report using the Jenkins Allure plugin.
                     catchError(buildResult: 'UNSTABLE', stageResult: 'UNSTABLE') {
                         allure([
                             includeProperties: false,
@@ -53,39 +53,22 @@ pipeline {
                         ])
                     }
 
-                    // Generate standalone HTML report.
+                    // Generate custom standalone HTML report.
                     catchError(buildResult: 'UNSTABLE', stageResult: 'UNSTABLE') {
-                        bat 'npm run allure:generate'
-                    }
-
-                    // Create Allure ZIP.
-                    if (fileExists('allure-report')) {
-                        catchError(buildResult: 'UNSTABLE', stageResult: 'UNSTABLE') {
-                            bat '"C:\\Program Files\\Git\\bin\\bash.exe" -c "tar -a -c -f allure-report.zip -C allure-report . && test -s allure-report.zip && ls -lh allure-report.zip && echo Allure ZIP successfully created"'
-                        }
-                    } else {
-                        echo 'Allure HTML report was not generated.'
+                        bat 'npm run report:simple'
                     }
 
                 } else {
                     echo 'Allure results directory not found.'
                 }
 
-                // Verify ZIP before archiving.
-                echo 'Checking ZIP before artifact archiving...'
-                bat 'if exist allure-report.zip (dir /a allure-report.zip) else (echo ERROR: ZIP NOT FOUND & exit /b 1)'
-
-                // Archive reports, results and test evidence.
+                // Archive test results and evidence.
                 archiveArtifacts(
-                    artifacts: 'allure-results/**, allure-report/**, allure-report.zip, cypress/screenshots/**, cypress/videos/**',
+                    artifacts: 'allure-results/**, allure-report/**, simple-report.html, cypress/screenshots/**, cypress/videos/**',
                     allowEmptyArchive: true
                 )
 
-                // Verify ZIP after archiving.
-                echo 'Checking ZIP after artifact archiving...'
-                bat 'if exist allure-report.zip (dir /a allure-report.zip) else (echo ERROR: ZIP NOT FOUND & exit /b 1)'
-
-                // Send build notification with Allure ZIP attachment.
+                // Send build notification with custom HTML report.
                 withCredentials([
                     string(
                         credentialsId: 'JENKINS_EMAIL_RECIPIENT',
@@ -94,46 +77,60 @@ pipeline {
                 ]) {
                     def buildResult = currentBuild.currentResult
 
-                    emailext(
-                        to: env.EMAIL_RECIPIENT,
-                        subject: "${buildResult}: ${env.JOB_NAME} - Build #${env.BUILD_NUMBER}",
-                        mimeType: 'text/html',
-                        attachmentsPattern: '**/allure-report.zip',
-                        body: """
-                            <html>
-                            <body>
+                    if (fileExists('simple-report.html')) {
+                        emailext(
+                            to: env.EMAIL_RECIPIENT,
+                            subject: "${buildResult}: ${env.JOB_NAME} - Build #${env.BUILD_NUMBER}",
+                            mimeType: 'text/html',
+                            attachmentsPattern: 'simple-report.html',
+                            body: """
+                                <html>
+                                <body>
+                                    <h2>Jenkins Build Notification</h2>
+
+                                    <p><b>Job:</b> ${env.JOB_NAME}</p>
+                                    <p><b>Build Number:</b> #${env.BUILD_NUMBER}</p>
+                                    <p><b>Build Status:</b> ${buildResult}</p>
+                                    <p><b>Duration:</b> ${currentBuild.durationString}</p>
+
+                                    <hr>
+
+                                    <p>
+                                        <b>Jenkins Build:</b>
+                                        <a href="${env.BUILD_URL}">${env.BUILD_URL}</a>
+                                    </p>
+
+                                    <p>
+                                        <b>Allure Report:</b>
+                                        <a href="${env.BUILD_URL}allure/">
+                                            View Allure Report in Jenkins
+                                        </a>
+                                    </p>
+
+                                    <p>The custom Cypress HTML report is attached.</p>
+
+                                    <hr>
+
+                                    <p>Automated notification from Jenkins.</p>
+                                </body>
+                                </html>
+                            """
+                        )
+                    } else {
+                        echo 'Simple HTML report was not generated. Sending notification without attachment.'
+
+                        emailext(
+                            to: env.EMAIL_RECIPIENT,
+                            subject: "${buildResult}: ${env.JOB_NAME} - Build #${env.BUILD_NUMBER}",
+                            mimeType: 'text/html',
+                            body: """
                                 <h2>Jenkins Build Notification</h2>
-
-                                <p><b>Job:</b> ${env.JOB_NAME}</p>
-                                <p><b>Build Number:</b> #${env.BUILD_NUMBER}</p>
                                 <p><b>Build Status:</b> ${buildResult}</p>
-                                <p><b>Duration:</b> ${currentBuild.durationString}</p>
-
-                                <hr>
-
-                                <p>
-                                    <b>Jenkins Build:</b>
-                                    <a href="${env.BUILD_URL}">${env.BUILD_URL}</a>
-                                </p>
-
-                                <p>
-                                    <b>Allure Report:</b>
-                                    <a href="${env.BUILD_URL}allure/">
-                                        View Allure Report in Jenkins
-                                    </a>
-                                </p>
-
-                                <p>The Allure HTML report is attached as
-                                    <b>allure-report.zip</b>.
-                                </p>
-
-                                <hr>
-
-                                <p>Automated notification from Jenkins.</p>
-                            </body>
-                            </html>
-                        """
-                    )
+                                <p><a href="${env.BUILD_URL}">View Jenkins Build</a></p>
+                                <p>Simple HTML report was not generated.</p>
+                            """
+                        )
+                    }
                 }
             }
         }

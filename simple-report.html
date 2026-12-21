@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cypress Test Execution Report</title>
+
+<style>
+    * {
+        box-sizing: border-box;
+    }
+
+    body {
+        margin: 0;
+        padding: 35px 15px;
+        background: #f4f6f9;
+        color: #263445;
+        font-family: Arial, Helvetica, sans-serif;
+    }
+
+    .container {
+        max-width: 900px;
+        margin: auto;
+        background: #ffffff;
+        padding: 30px;
+        border-radius: 10px;
+    }
+
+    h1 {
+        margin: 0 0 8px;
+        font-size: 25px;
+    }
+
+    .subtitle {
+        color: #718096;
+        font-size: 13px;
+        margin-bottom: 25px;
+    }
+
+    .summary {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 10px;
+        margin-bottom: 25px;
+    }
+
+    .summary-card {
+        padding: 15px 8px;
+        background: #f7f9fc;
+        border: 1px solid #e8edf3;
+        border-radius: 7px;
+        text-align: center;
+    }
+
+    .summary-card .number {
+        font-size: 25px;
+        font-weight: bold;
+        margin-bottom: 5px;
+    }
+
+    .summary-card .label {
+        color: #718096;
+        font-size: 11px;
+        text-transform: uppercase;
+    }
+
+    .passed-color { color: #159957; }
+    .failed-color { color: #dc3545; }
+    .broken-color { color: #d97706; }
+    .skipped-color { color: #64748b; }
+
+    .metadata {
+        padding: 15px;
+        background: #f7f9fc;
+        border-radius: 7px;
+        margin-bottom: 25px;
+        font-size: 13px;
+        line-height: 1.9;
+    }
+
+    h2 {
+        font-size: 18px;
+        margin-bottom: 15px;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 13px;
+    }
+
+    th, td {
+        padding: 13px 10px;
+        text-align: left;
+        border-bottom: 1px solid #edf0f4;
+    }
+
+    th {
+        color: #718096;
+        font-size: 11px;
+        text-transform: uppercase;
+        background: #f7f9fc;
+    }
+
+    .status {
+        display: inline-block;
+        padding: 5px 8px;
+        border-radius: 4px;
+        font-size: 10px;
+        font-weight: bold;
+    }
+
+    .status.passed {
+        background: #e6f7ee;
+        color: #159957;
+    }
+
+    .status.failed {
+        background: #fdeaea;
+        color: #dc3545;
+    }
+
+    .status.broken {
+        background: #fff4df;
+        color: #b7791f;
+    }
+
+    .status.skipped,
+    .status.unknown {
+        background: #edf0f4;
+        color: #64748b;
+    }
+
+    .details {
+        margin: 6px 0 0;
+        color: #dc3545;
+        font-size: 12px;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+    }
+
+    .empty {
+        padding: 20px;
+        text-align: center;
+        color: #718096;
+    }
+
+    .footer {
+        margin-top: 25px;
+        padding-top: 15px;
+        border-top: 1px solid #edf0f4;
+        text-align: center;
+        color: #94a3b8;
+        font-size: 11px;
+    }
+
+    @media (max-width: 600px) {
+        .container {
+            padding: 18px;
+        }
+
+        .summary {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        table {
+            font-size: 11px;
+        }
+    }
+</style>
+</head>
+
+<body>
+<div class="container">
+
+    <h1>Cypress Test Execution Report</h1>
+    <div class="subtitle">Automated test execution summary</div>
+
+    <div class="summary">
+        <div class="summary-card">
+            <div class="number">7</div>
+            <div class="label">Total</div>
+        </div>
+
+        <div class="summary-card">
+            <div class="number passed-color">7</div>
+            <div class="label">Passed</div>
+        </div>
+
+        <div class="summary-card">
+            <div class="number failed-color">0</div>
+            <div class="label">Failed</div>
+        </div>
+
+        <div class="summary-card">
+            <div class="number broken-color">0</div>
+            <div class="label">Broken</div>
+        </div>
+
+        <div class="summary-card">
+            <div class="number skipped-color">0</div>
+            <div class="label">Skipped</div>
+        </div>
+    </div>
+
+    <div class="metadata">
+        <strong>Execution Start:</strong> 22/12/2026, 1:00:53 am<br>
+        <strong>Execution End:</strong> 22/12/2026, 1:01:01 am<br>
+        <strong>Total Execution Duration:</strong> 7s<br>
+        <strong>Report Generated:</strong> 22/12/2026, 1:03:35 am
+    </div>
+
+    <h2>Test Case Details</h2>
+
+    
+        <table>
+            <thead>
+                <tr>
+                    <th>Feature</th>
+                    <th>Test Scenario</th>
+                    <th>Status</th>
+                    <th>Duration</th>
+                </tr>
+            </thead>
+            <tbody>
+                
+        <tr>
+            <td>Home Page</td>
+            <td>
+                <strong>Guest visits the home page</strong>
+                
+            </td>
+            <td>
+                <span class="status passed">
+                    PASSED
+                </span>
+            </td>
+            <td>1s</td>
+        </tr>
+    
+        <tr>
+            <td>Home Page</td>
+            <td>
+                <strong>Guest opens a blog post</strong>
+                
+            </td>
+            <td>
+                <span class="status passed">
+                    PASSED
+                </span>
+            </td>
+            <td>0s</td>
+        </tr>
+    
+        <tr>
+            <td>Home Page</td>
+            <td>
+                <strong>Guest clicks on Next Page</strong>
+                
+            </td>
+            <td>
+                <span class="status passed">
+                    PASSED
+                </span>
+            </td>
+            <td>1s</td>
+        </tr>
+    
+        <tr>
+            <td>Home Page</td>
+            <td>
+                <strong>Guest clicks on About</strong>
+                
+            </td>
+            <td>
+                <span class="status passed">
+                    PASSED
+                </span>
+            </td>
+            <td>0s</td>
+        </tr>
+    
+        <tr>
+            <td>Home Page</td>
+            <td>
+                <strong>Guest clicks on Contact</strong>
+                
+            </td>
+            <td>
+                <span class="status passed">
+                    PASSED
+                </span>
+            </td>
+            <td>0s</td>
+        </tr>
+    
+        <tr>
+            <td>Home Page</td>
+            <td>
+                <strong>Guest searches for a post</strong>
+                
+            </td>
+            <td>
+                <span class="status passed">
+                    PASSED
+                </span>
+            </td>
+            <td>1s</td>
+        </tr>
+    
+        <tr>
+            <td>Home Page</td>
+            <td>
+                <strong>Guest searches with no results</strong>
+                
+            </td>
+            <td>
+                <span class="status passed">
+                    PASSED
+                </span>
+            </td>
+            <td>1s</td>
+        </tr>
+    
+            </tbody>
+        </table>
+    
+
+
+</div>
+</body>
+</html>
