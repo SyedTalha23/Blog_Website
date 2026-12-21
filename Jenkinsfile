@@ -2,6 +2,10 @@
 pipeline {
     agent any
 
+    options {
+        ansiColor('xterm')
+    }
+
     tools {
         nodejs 'NodeJS-22'
     }
