@@ -22,7 +22,6 @@ pipeline {
                 bat 'if exist allure-results rmdir /s /q allure-results'
                 bat 'if exist allure-report rmdir /s /q allure-report'
                 bat 'if exist allure-report.zip del /q allure-report.zip'
-                bat 'if exist attachment-test.txt del /q attachment-test.txt'
             }
         }
 
@@ -86,10 +85,7 @@ pipeline {
                 echo 'Checking ZIP after artifact archiving...'
                 bat 'if exist allure-report.zip (dir /a allure-report.zip) else (echo ERROR: ZIP NOT FOUND & exit /b 1)'
 
-                // Create a small attachment for diagnosis.
-                bat 'echo Jenkins attachment test > attachment-test.txt'
-
-                // Send email with the small test attachment.
+                // Send build notification with Allure ZIP attachment.
                 withCredentials([
                     string(
                         credentialsId: 'JENKINS_EMAIL_RECIPIENT',
@@ -102,11 +98,11 @@ pipeline {
                         to: env.EMAIL_RECIPIENT,
                         subject: "${buildResult}: ${env.JOB_NAME} - Build #${env.BUILD_NUMBER}",
                         mimeType: 'text/html',
-                        attachmentsPattern: 'attachment-test.txt',
+                        attachmentsPattern: '**/allure-report.zip',
                         body: """
                             <html>
                             <body>
-                                <h2>Jenkins Attachment Test</h2>
+                                <h2>Jenkins Build Notification</h2>
 
                                 <p><b>Job:</b> ${env.JOB_NAME}</p>
                                 <p><b>Build Number:</b> #${env.BUILD_NUMBER}</p>
@@ -127,7 +123,9 @@ pipeline {
                                     </a>
                                 </p>
 
-                                <p>This email includes a small attachment test file.</p>
+                                <p>The Allure HTML report is attached as
+                                    <b>allure-report.zip</b>.
+                                </p>
 
                                 <hr>
 
