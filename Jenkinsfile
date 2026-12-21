@@ -98,7 +98,7 @@ pipeline {
                         to: env.EMAIL_RECIPIENT,
                         subject: "${buildResult}: ${env.JOB_NAME} - Build #${env.BUILD_NUMBER}",
                         mimeType: 'text/html',
-                        attachmentsPattern: 'allure-report.zip',
+                        // attachmentsPattern: 'allure-report.zip',
                         body: """
                             <html>
                             <body>
