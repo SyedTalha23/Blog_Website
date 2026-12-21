@@ -42,13 +42,23 @@ pipeline {
     post {
         always {
             script {
-                // Generate the Allure HTML report.
                 if (fileExists('allure-results')) {
+
+                    // Publish the Allure report in Jenkins first.
+                    catchError(buildResult: 'UNSTABLE', stageResult: 'UNSTABLE') {
+                        allure([
+                            includeProperties: false,
+                            jdk: '',
+                            results: [[path: 'allure-results']]
+                        ])
+                    }
+
+                    // Regenerate the standalone HTML report after publishing.
                     catchError(buildResult: 'UNSTABLE', stageResult: 'UNSTABLE') {
                         bat 'npm run allure:generate'
                     }
 
-                    // Create and verify the Allure ZIP using Git Bash.
+                    // Create ZIP after Allure publishing and report generation.
                     if (fileExists('allure-report')) {
                         catchError(buildResult: 'UNSTABLE', stageResult: 'UNSTABLE') {
                             bat '"C:\\Program Files\\Git\\bin\\bash.exe" -c "tar -a -c -f allure-report.zip -C allure-report . && test -s allure-report.zip && ls -lh allure-report.zip && echo Allure ZIP successfully created"'
@@ -57,21 +67,13 @@ pipeline {
                         echo 'Allure HTML report was not generated.'
                     }
 
-                    // Publish the Allure report in Jenkins.
-                    catchError(buildResult: 'UNSTABLE', stageResult: 'UNSTABLE') {
-                        allure([
-                            includeProperties: false,
-                            jdk: '',
-                            results: [[path: 'allure-results']]
-                        ])
-                    }
                 } else {
                     echo 'Allure results directory not found.'
                 }
 
-                // Check ZIP before archiving.
+                // Verify ZIP before archiving.
                 echo 'Checking ZIP before artifact archiving...'
-                bat 'cd & dir /a allure-report.zip'
+                bat 'if exist allure-report.zip (dir /a allure-report.zip) else (echo ERROR: ZIP NOT FOUND & exit /b 1)'
 
                 // Archive reports, results and test evidence.
                 archiveArtifacts(
@@ -79,11 +81,11 @@ pipeline {
                     allowEmptyArchive: true
                 )
 
-                // Check ZIP after archiving.
+                // Verify ZIP after archiving.
                 echo 'Checking ZIP after artifact archiving...'
-                bat 'cd & dir /a allure-report.zip'
+                bat 'if exist allure-report.zip (dir /a allure-report.zip) else (echo ERROR: ZIP NOT FOUND & exit /b 1)'
 
-                // Send the build notification.
+                // Send build notification.
                 withCredentials([
                     string(
                         credentialsId: 'JENKINS_EMAIL_RECIPIENT',
