@@ -1,7 +1,7 @@
 
 #!/usr/bin/env bash
 # =============================================================================
-# Run Cypress feature files sequentially in headless Chrome
+# Run Cypress feature files sequentially in headless Electron
 # Cypress closes after each feature file and starts fresh for the next
 # =============================================================================
 

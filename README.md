@@ -184,6 +184,17 @@ This project is intended for:
 - Hands-on SDET automation practice using a real-world application
 - Demonstrating Cypress + Cucumber (BDD) automation skills in a production-like setup
 
+## Runtime Requirements
+
+- Node.js: v22.24.0
+- npm: 10.9.9
+
+## Dependency Management
+
+- All project dependencies and their resolved versions
+  are maintained in `package-lock.json`.
+- Run `npm ci` to install dependencies using the committed lockfile.
+
 ## Commonly used commands
 
 npm run dev
@@ -193,6 +204,9 @@ npm run dev
 npm run start
 - To run blog application with node
 - It does not automatically restarts application when files change.
+
+npm run cy:open
+- To run cypress tests through GUI
 
 ./run-tests.sh
 - Bash script to run Cypress WEB automation tests in headless mode using electron browser

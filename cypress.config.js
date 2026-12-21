@@ -3,8 +3,9 @@ const createBundler = require("@bahmutov/cypress-esbuild-preprocessor");
 const { addCucumberPreprocessorPlugin } = require("@badeball/cypress-cucumber-preprocessor");
 const { createEsbuildPlugin } = require("@badeball/cypress-cucumber-preprocessor/esbuild");
 const allureWriter = require('@shelex/cypress-allure-plugin/writer');
-const fs = require("fs");
-const path = require("path");
+// const fs = require("fs");
+// const path = require("path");
+require("dotenv").config();
 
 
 const { seedPosts } = require("./testDataUtilityScripts/createMultiplePosts");
@@ -27,17 +28,24 @@ module.exports = defineConfig({
         },
       });
 
-      // Task to read ADMIN_REGISTRATION_SECRET from .env file
+      // // Task to read ADMIN_REGISTRATION_SECRET from .env file
+      // on("task", {
+      //   readEnvSecret() {
+      //     try {
+      //       const envPath = path.resolve(__dirname, ".env");
+      //       const envContent = fs.readFileSync(envPath, "utf8");
+      //       const envMatch = envContent.match(/^ADMIN_REGISTRATION_SECRET=(.*)$/m);
+      //       return envMatch ? envMatch[1].trim() : null;
+      //     } catch (e) {
+      //       return null;
+      //     }
+      //   },
+      // });
+
+      // Task to read ADMIN_REGISTRATION_SECRET
       on("task", {
         readEnvSecret() {
-          try {
-            const envPath = path.resolve(__dirname, ".env");
-            const envContent = fs.readFileSync(envPath, "utf8");
-            const envMatch = envContent.match(/^ADMIN_REGISTRATION_SECRET=(.*)$/m);
-            return envMatch ? envMatch[1].trim() : null;
-          } catch (e) {
-            return null;
-          }
+          return process.env.ADMIN_REGISTRATION_SECRET || null;
         },
       });
 
@@ -53,7 +61,7 @@ module.exports = defineConfig({
       );
 
       //path of step definitions
-      config.env.stepDefinitions = config.env.stepDefinitions = [
+      config.env.stepDefinitions = [
         "cypress/e2e/shared-step-definitions/**/*.steps.js",
         "cypress/e2e/**/*.steps.js",
         "cypress/support/step_definitions/**/*.steps.js"
