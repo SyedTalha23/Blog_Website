@@ -44,17 +44,25 @@ pipeline {
     post {
         always {
             script {
-                // Generate the Allure HTML report and ZIP attachment.
+                // Generate the Allure HTML report.
                 if (fileExists('allure-results')) {
-                    bat 'npm run allure:generate'
+                    catchError(buildResult: 'UNSTABLE', stageResult: 'UNSTABLE') {
+                        bat 'npm run allure:generate'
+                    }
 
+                    // Create the Allure ZIP using Git Bash.
                     if (fileExists('allure-report')) {
-                        powershell '''
-                            Compress-Archive `
-                                -Path "allure-report\\*" `
-                                -DestinationPath "allure-report.zip" `
-                                -Force
-                        '''
+                        catchError(buildResult: 'UNSTABLE', stageResult: 'UNSTABLE') {
+                            bat '''
+                                "C:\\Program Files\\Git\\bin\\bash.exe" -c "
+                                    set -e
+                                    tar -a -c -f allure-report.zip -C allure-report .
+                                    test -s allure-report.zip
+                                    ls -lh allure-report.zip
+                                    echo 'Allure ZIP successfully created.'
+                                "
+                            '''
+                        }
                     } else {
                         echo 'Allure HTML report was not generated.'
                     }
@@ -87,7 +95,7 @@ pipeline {
                     def buildResult = currentBuild.currentResult
 
                     emailext(
-                        to: "${EMAIL_RECIPIENT}",
+                        to: env.EMAIL_RECIPIENT,
                         subject: "${buildResult}: ${env.JOB_NAME} - Build #${env.BUILD_NUMBER}",
                         mimeType: 'text/html',
                         attachmentsPattern: 'allure-report.zip',
