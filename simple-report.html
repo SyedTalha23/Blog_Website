@@ -81,6 +81,7 @@
     h2 {
         font-size: 18px;
         margin-bottom: 15px;
+        margin-top: 25px;
     }
 
     table {
@@ -145,15 +146,6 @@
         color: #718096;
     }
 
-    .footer {
-        margin-top: 25px;
-        padding-top: 15px;
-        border-top: 1px solid #edf0f4;
-        text-align: center;
-        color: #94a3b8;
-        font-size: 11px;
-    }
-
     @media (max-width: 600px) {
         .container {
             padding: 18px;
@@ -165,6 +157,10 @@
 
         table {
             font-size: 11px;
+        }
+
+        th, td {
+            padding: 9px 6px;
         }
     }
 </style>
@@ -178,12 +174,12 @@
 
     <div class="summary">
         <div class="summary-card">
-            <div class="number">7</div>
+            <div class="number">55</div>
             <div class="label">Total</div>
         </div>
 
         <div class="summary-card">
-            <div class="number passed-color">7</div>
+            <div class="number passed-color">55</div>
             <div class="label">Passed</div>
         </div>
 
@@ -204,11 +200,62 @@
     </div>
 
     <div class="metadata">
-        <strong>Execution Start:</strong> 22/12/2026, 1:00:53 am<br>
-        <strong>Execution End:</strong> 22/12/2026, 1:01:01 am<br>
-        <strong>Total Execution Duration:</strong> 7s<br>
-        <strong>Report Generated:</strong> 22/12/2026, 1:03:35 am
+        <strong>Execution Start:</strong> 22/12/2026, 1:17:13 am<br>
+        <strong>Execution End:</strong> 22/12/2026, 1:20:35 am<br>
+        <strong>Total Execution Duration:</strong> 3m 21s<br>
+        <strong>Report Generated:</strong> 22/12/2026, 1:20:45 am
     </div>
+
+    <h2>Feature Execution Summary</h2>
+
+    
+        <table>
+            <thead>
+                <tr>
+                    <th>Feature</th>
+                    <th>Total</th>
+                    <th>Passed</th>
+                    <th>Failed</th>
+                    <th>Broken</th>
+                    <th>Skipped</th>
+                    <th>Unknown</th>
+                </tr>
+            </thead>
+            <tbody>
+                
+        <tr>
+            <td><strong>Home Page</strong></td>
+            <td>7</td>
+            <td class="passed-color">7</td>
+            <td class="failed-color">0</td>
+            <td class="broken-color">0</td>
+            <td class="skipped-color">0</td>
+            <td>0</td>
+        </tr>
+    
+        <tr>
+            <td><strong>Standard User Authentication</strong></td>
+            <td>24</td>
+            <td class="passed-color">24</td>
+            <td class="failed-color">0</td>
+            <td class="broken-color">0</td>
+            <td class="skipped-color">0</td>
+            <td>0</td>
+        </tr>
+    
+        <tr>
+            <td><strong>Admin User Authentication</strong></td>
+            <td>24</td>
+            <td class="passed-color">24</td>
+            <td class="failed-color">0</td>
+            <td class="broken-color">0</td>
+            <td class="skipped-color">0</td>
+            <td>0</td>
+        </tr>
+    
+            </tbody>
+        </table>
+    
 
     <h2>Test Case Details</h2>
 
@@ -263,7 +310,7 @@
                     PASSED
                 </span>
             </td>
-            <td>1s</td>
+            <td>0s</td>
         </tr>
     
         <tr>
@@ -322,10 +369,681 @@
             <td>1s</td>
         </tr>
     
+        <tr>
+            <td>Standard User Authentication</td>
+            <td>
+                <strong>To verify that a Standard user should be able to register in the application</strong>
+                
+            </td>
+            <td>
+                <span class="status passed">
+                    PASSED
+                </span>
+            </td>
+            <td>2s</td>
+        </tr>
+    
+        <tr>
+            <td>Standard User Authentication</td>
+            <td>
+                <strong>To verify that a Standard user should be able to log in with registered credentials</strong>
+                
+            </td>
+            <td>
+                <span class="status passed">
+                    PASSED
+                </span>
+            </td>
+            <td>2s</td>
+        </tr>
+    
+        <tr>
+            <td>Standard User Authentication</td>
+            <td>
+                <strong>To verify that a Standard user can create a new post from the dashboard</strong>
+                
+            </td>
+            <td>
+                <span class="status passed">
+                    PASSED
+                </span>
+            </td>
+            <td>5s</td>
+        </tr>
+    
+        <tr>
+            <td>Standard User Authentication</td>
+            <td>
+                <strong>To verify that a Standard user can view the newly created post from the dashboard</strong>
+                
+            </td>
+            <td>
+                <span class="status passed">
+                    PASSED
+                </span>
+            </td>
+            <td>3s</td>
+        </tr>
+    
+        <tr>
+            <td>Standard User Authentication</td>
+            <td>
+                <strong>To verify that a Standard user can view the post from the user profile section</strong>
+                
+            </td>
+            <td>
+                <span class="status passed">
+                    PASSED
+                </span>
+            </td>
+            <td>2s</td>
+        </tr>
+    
+        <tr>
+            <td>Standard User Authentication</td>
+            <td>
+                <strong>To verify that a Standard user can edit a post from the dashboard</strong>
+                
+            </td>
+            <td>
+                <span class="status passed">
+                    PASSED
+                </span>
+            </td>
+            <td>5s</td>
+        </tr>
+    
+        <tr>
+            <td>Standard User Authentication</td>
+            <td>
+                <strong>To verify that a Standard user can edit a post from the post page itself</strong>
+                
+            </td>
+            <td>
+                <span class="status passed">
+                    PASSED
+                </span>
+            </td>
+            <td>5s</td>
+        </tr>
+    
+        <tr>
+            <td>Standard User Authentication</td>
+            <td>
+                <strong>To verify that a Standard user can upvote a post</strong>
+                
+            </td>
+            <td>
+                <span class="status passed">
+                    PASSED
+                </span>
+            </td>
+            <td>3s</td>
+        </tr>
+    
+        <tr>
+            <td>Standard User Authentication</td>
+            <td>
+                <strong>To verify that a Standard user can downvote a post</strong>
+                
+            </td>
+            <td>
+                <span class="status passed">
+                    PASSED
+                </span>
+            </td>
+            <td>3s</td>
+        </tr>
+    
+        <tr>
+            <td>Standard User Authentication</td>
+            <td>
+                <strong>To verify that a Standard user can add a comment to a post</strong>
+                
+            </td>
+            <td>
+                <span class="status passed">
+                    PASSED
+                </span>
+            </td>
+            <td>3s</td>
+        </tr>
+    
+        <tr>
+            <td>Standard User Authentication</td>
+            <td>
+                <strong>To verify that a Standard user can view the added comment from the user profile section</strong>
+                
+            </td>
+            <td>
+                <span class="status passed">
+                    PASSED
+                </span>
+            </td>
+            <td>3s</td>
+        </tr>
+    
+        <tr>
+            <td>Standard User Authentication</td>
+            <td>
+                <strong>To verify that a Standard user can edit their comment</strong>
+                
+            </td>
+            <td>
+                <span class="status passed">
+                    PASSED
+                </span>
+            </td>
+            <td>4s</td>
+        </tr>
+    
+        <tr>
+            <td>Standard User Authentication</td>
+            <td>
+                <strong>To verify that a Standard user can delete their comment</strong>
+                
+            </td>
+            <td>
+                <span class="status passed">
+                    PASSED
+                </span>
+            </td>
+            <td>3s</td>
+        </tr>
+    
+        <tr>
+            <td>Standard User Authentication</td>
+            <td>
+                <strong>To verify that an Admin user can delete standard user&#39;s post from the admin dashboard</strong>
+                
+            </td>
+            <td>
+                <span class="status passed">
+                    PASSED
+                </span>
+            </td>
+            <td>3s</td>
+        </tr>
+    
+        <tr>
+            <td>Standard User Authentication</td>
+            <td>
+                <strong>To verify that a Standard user can ask a question</strong>
+                
+            </td>
+            <td>
+                <span class="status passed">
+                    PASSED
+                </span>
+            </td>
+            <td>4s</td>
+        </tr>
+    
+        <tr>
+            <td>Standard User Authentication</td>
+            <td>
+                <strong>To verify that a Standard user can edit their question</strong>
+                
+            </td>
+            <td>
+                <span class="status passed">
+                    PASSED
+                </span>
+            </td>
+            <td>4s</td>
+        </tr>
+    
+        <tr>
+            <td>Standard User Authentication</td>
+            <td>
+                <strong>To verify that a Standard user can answer a question</strong>
+                
+            </td>
+            <td>
+                <span class="status passed">
+                    PASSED
+                </span>
+            </td>
+            <td>4s</td>
+        </tr>
+    
+        <tr>
+            <td>Standard User Authentication</td>
+            <td>
+                <strong>To verify that a Standard user can view their question through the Q&amp;A section</strong>
+                
+            </td>
+            <td>
+                <span class="status passed">
+                    PASSED
+                </span>
+            </td>
+            <td>2s</td>
+        </tr>
+    
+        <tr>
+            <td>Standard User Authentication</td>
+            <td>
+                <strong>To verify that a Standard user can view their answer through the Q&amp;A section</strong>
+                
+            </td>
+            <td>
+                <span class="status passed">
+                    PASSED
+                </span>
+            </td>
+            <td>3s</td>
+        </tr>
+    
+        <tr>
+            <td>Standard User Authentication</td>
+            <td>
+                <strong>To verify that a Standard user can view their question through my profile section</strong>
+                
+            </td>
+            <td>
+                <span class="status passed">
+                    PASSED
+                </span>
+            </td>
+            <td>2s</td>
+        </tr>
+    
+        <tr>
+            <td>Standard User Authentication</td>
+            <td>
+                <strong>To verify that a Standard user can view their answer through my profile section</strong>
+                
+            </td>
+            <td>
+                <span class="status passed">
+                    PASSED
+                </span>
+            </td>
+            <td>2s</td>
+        </tr>
+    
+        <tr>
+            <td>Standard User Authentication</td>
+            <td>
+                <strong>To verify that a Standard user can edit their answer</strong>
+                
+            </td>
+            <td>
+                <span class="status passed">
+                    PASSED
+                </span>
+            </td>
+            <td>4s</td>
+        </tr>
+    
+        <tr>
+            <td>Standard User Authentication</td>
+            <td>
+                <strong>To verify that a Standard user can delete their answer</strong>
+                
+            </td>
+            <td>
+                <span class="status passed">
+                    PASSED
+                </span>
+            </td>
+            <td>3s</td>
+        </tr>
+    
+        <tr>
+            <td>Standard User Authentication</td>
+            <td>
+                <strong>To verify that a Standard user can delete their question</strong>
+                
+            </td>
+            <td>
+                <span class="status passed">
+                    PASSED
+                </span>
+            </td>
+            <td>3s</td>
+        </tr>
+    
+        <tr>
+            <td>Admin User Authentication</td>
+            <td>
+                <strong>To verify that an Admin user should be able to register in the application</strong>
+                
+            </td>
+            <td>
+                <span class="status passed">
+                    PASSED
+                </span>
+            </td>
+            <td>2s</td>
+        </tr>
+    
+        <tr>
+            <td>Admin User Authentication</td>
+            <td>
+                <strong>To verify that an Admin user should be able to log in with registered credentials</strong>
+                
+            </td>
+            <td>
+                <span class="status passed">
+                    PASSED
+                </span>
+            </td>
+            <td>2s</td>
+        </tr>
+    
+        <tr>
+            <td>Admin User Authentication</td>
+            <td>
+                <strong>To verify that an Admin user can create a new post from the admin dashboard</strong>
+                
+            </td>
+            <td>
+                <span class="status passed">
+                    PASSED
+                </span>
+            </td>
+            <td>5s</td>
+        </tr>
+    
+        <tr>
+            <td>Admin User Authentication</td>
+            <td>
+                <strong>To verify that an Admin user can view the newly created post from the admin dashboard</strong>
+                
+            </td>
+            <td>
+                <span class="status passed">
+                    PASSED
+                </span>
+            </td>
+            <td>3s</td>
+        </tr>
+    
+        <tr>
+            <td>Admin User Authentication</td>
+            <td>
+                <strong>To verify that an Admin user can view the post from the admin profile section</strong>
+                
+            </td>
+            <td>
+                <span class="status passed">
+                    PASSED
+                </span>
+            </td>
+            <td>2s</td>
+        </tr>
+    
+        <tr>
+            <td>Admin User Authentication</td>
+            <td>
+                <strong>To verify that an Admin user can edit a post from the admin dashboard</strong>
+                
+            </td>
+            <td>
+                <span class="status passed">
+                    PASSED
+                </span>
+            </td>
+            <td>5s</td>
+        </tr>
+    
+        <tr>
+            <td>Admin User Authentication</td>
+            <td>
+                <strong>To verify that an Admin user can upvote a post</strong>
+                
+            </td>
+            <td>
+                <span class="status passed">
+                    PASSED
+                </span>
+            </td>
+            <td>3s</td>
+        </tr>
+    
+        <tr>
+            <td>Admin User Authentication</td>
+            <td>
+                <strong>To verify that an Admin user can downvote a post</strong>
+                
+            </td>
+            <td>
+                <span class="status passed">
+                    PASSED
+                </span>
+            </td>
+            <td>3s</td>
+        </tr>
+    
+        <tr>
+            <td>Admin User Authentication</td>
+            <td>
+                <strong>To verify that an Admin user can add a comment to a post</strong>
+                
+            </td>
+            <td>
+                <span class="status passed">
+                    PASSED
+                </span>
+            </td>
+            <td>4s</td>
+        </tr>
+    
+        <tr>
+            <td>Admin User Authentication</td>
+            <td>
+                <strong>To verify that an Admin user can view the added comment from the admin profile section</strong>
+                
+            </td>
+            <td>
+                <span class="status passed">
+                    PASSED
+                </span>
+            </td>
+            <td>3s</td>
+        </tr>
+    
+        <tr>
+            <td>Admin User Authentication</td>
+            <td>
+                <strong>To verify that an Admin user can edit their comment</strong>
+                
+            </td>
+            <td>
+                <span class="status passed">
+                    PASSED
+                </span>
+            </td>
+            <td>4s</td>
+        </tr>
+    
+        <tr>
+            <td>Admin User Authentication</td>
+            <td>
+                <strong>To verify that an Admin user can edit a post from the post page itself</strong>
+                
+            </td>
+            <td>
+                <span class="status passed">
+                    PASSED
+                </span>
+            </td>
+            <td>5s</td>
+        </tr>
+    
+        <tr>
+            <td>Admin User Authentication</td>
+            <td>
+                <strong>To verify that an Admin user can delete their comment</strong>
+                
+            </td>
+            <td>
+                <span class="status passed">
+                    PASSED
+                </span>
+            </td>
+            <td>3s</td>
+        </tr>
+    
+        <tr>
+            <td>Admin User Authentication</td>
+            <td>
+                <strong>To verify that an Admin user can delete a post from the admin dashboard</strong>
+                
+            </td>
+            <td>
+                <span class="status passed">
+                    PASSED
+                </span>
+            </td>
+            <td>3s</td>
+        </tr>
+    
+        <tr>
+            <td>Admin User Authentication</td>
+            <td>
+                <strong>To verify that an Admin user can ask a question</strong>
+                
+            </td>
+            <td>
+                <span class="status passed">
+                    PASSED
+                </span>
+            </td>
+            <td>4s</td>
+        </tr>
+    
+        <tr>
+            <td>Admin User Authentication</td>
+            <td>
+                <strong>To verify that an Admin user can edit their question</strong>
+                
+            </td>
+            <td>
+                <span class="status passed">
+                    PASSED
+                </span>
+            </td>
+            <td>4s</td>
+        </tr>
+    
+        <tr>
+            <td>Admin User Authentication</td>
+            <td>
+                <strong>To verify that an Admin user can answer a question</strong>
+                
+            </td>
+            <td>
+                <span class="status passed">
+                    PASSED
+                </span>
+            </td>
+            <td>4s</td>
+        </tr>
+    
+        <tr>
+            <td>Admin User Authentication</td>
+            <td>
+                <strong>To verify that an Admin user can view their question through the Q&amp;A section</strong>
+                
+            </td>
+            <td>
+                <span class="status passed">
+                    PASSED
+                </span>
+            </td>
+            <td>2s</td>
+        </tr>
+    
+        <tr>
+            <td>Admin User Authentication</td>
+            <td>
+                <strong>To verify that an Admin user can view their answer through the Q&amp;A section</strong>
+                
+            </td>
+            <td>
+                <span class="status passed">
+                    PASSED
+                </span>
+            </td>
+            <td>3s</td>
+        </tr>
+    
+        <tr>
+            <td>Admin User Authentication</td>
+            <td>
+                <strong>To verify that an Admin user can view their question through my profile section</strong>
+                
+            </td>
+            <td>
+                <span class="status passed">
+                    PASSED
+                </span>
+            </td>
+            <td>2s</td>
+        </tr>
+    
+        <tr>
+            <td>Admin User Authentication</td>
+            <td>
+                <strong>To verify that an Admin user can view their answer through my profile section</strong>
+                
+            </td>
+            <td>
+                <span class="status passed">
+                    PASSED
+                </span>
+            </td>
+            <td>2s</td>
+        </tr>
+    
+        <tr>
+            <td>Admin User Authentication</td>
+            <td>
+                <strong>To verify that an Admin user can edit their answer</strong>
+                
+            </td>
+            <td>
+                <span class="status passed">
+                    PASSED
+                </span>
+            </td>
+            <td>4s</td>
+        </tr>
+    
+        <tr>
+            <td>Admin User Authentication</td>
+            <td>
+                <strong>To verify that an Admin user can delete their answer</strong>
+                
+            </td>
+            <td>
+                <span class="status passed">
+                    PASSED
+                </span>
+            </td>
+            <td>3s</td>
+        </tr>
+    
+        <tr>
+            <td>Admin User Authentication</td>
+            <td>
+                <strong>To verify that an Admin user can delete their question</strong>
+                
+            </td>
+            <td>
+                <span class="status passed">
+                    PASSED
+                </span>
+            </td>
+            <td>3s</td>
+        </tr>
+    
             </tbody>
         </table>
     
-
 
 </div>
 </body>

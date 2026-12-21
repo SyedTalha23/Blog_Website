@@ -87,7 +87,48 @@ const totalDuration = startTime !== null && endTime !== null
     ? endTime - startTime
     : 0;
 
-// Generate individual test rows with feature names.
+// Group test results by feature.
+const featureStats = {};
+
+results.forEach(result => {
+    const feature = result.labels?.find(
+        label => label.name === "feature"
+    )?.value || "Uncategorized";
+
+    const status = counts.hasOwnProperty(result.status)
+        ? result.status
+        : "unknown";
+
+    if (!featureStats[feature]) {
+        featureStats[feature] = {
+            total: 0,
+            passed: 0,
+            failed: 0,
+            broken: 0,
+            skipped: 0,
+            unknown: 0
+        };
+    }
+
+    featureStats[feature].total++;
+    featureStats[feature][status]++;
+});
+
+// Generate feature summary rows.
+const featureSummaryRows = Object.entries(featureStats)
+    .map(([feature, stats]) => `
+        <tr>
+            <td><strong>${escapeHtml(feature)}</strong></td>
+            <td>${stats.total}</td>
+            <td class="passed-color">${stats.passed}</td>
+            <td class="failed-color">${stats.failed}</td>
+            <td class="broken-color">${stats.broken}</td>
+            <td class="skipped-color">${stats.skipped}</td>
+            <td>${stats.unknown}</td>
+        </tr>
+    `).join("");
+
+// Generate individual test case rows.
 const testRows = results.map(result => {
     const status = counts.hasOwnProperty(result.status)
         ? result.status
@@ -97,7 +138,6 @@ const testRows = results.map(result => {
         ? formatDuration(result.stop - result.start)
         : "N/A";
 
-    // Extract feature name from Allure labels.
     const feature = result.labels?.find(
         label => label.name === "feature"
     )?.value || "Uncategorized";
@@ -208,6 +248,7 @@ const html = `<!DOCTYPE html>
     h2 {
         font-size: 18px;
         margin-bottom: 15px;
+        margin-top: 25px;
     }
 
     table {
@@ -272,15 +313,6 @@ const html = `<!DOCTYPE html>
         color: #718096;
     }
 
-    .footer {
-        margin-top: 25px;
-        padding-top: 15px;
-        border-top: 1px solid #edf0f4;
-        text-align: center;
-        color: #94a3b8;
-        font-size: 11px;
-    }
-
     @media (max-width: 600px) {
         .container {
             padding: 18px;
@@ -292,6 +324,10 @@ const html = `<!DOCTYPE html>
 
         table {
             font-size: 11px;
+        }
+
+        th, td {
+            padding: 9px 6px;
         }
     }
 </style>
@@ -337,6 +373,29 @@ const html = `<!DOCTYPE html>
         <strong>Report Generated:</strong> ${generatedAt}
     </div>
 
+    <h2>Feature Execution Summary</h2>
+
+    ${Object.keys(featureStats).length > 0 ? `
+        <table>
+            <thead>
+                <tr>
+                    <th>Feature</th>
+                    <th>Total</th>
+                    <th>Passed</th>
+                    <th>Failed</th>
+                    <th>Broken</th>
+                    <th>Skipped</th>
+                    <th>Unknown</th>
+                </tr>
+            </thead>
+            <tbody>
+                ${featureSummaryRows}
+            </tbody>
+        </table>
+    ` : `
+        <div class="empty">No feature results found.</div>
+    `}
+
     <h2>Test Case Details</h2>
 
     ${total > 0 ? `
@@ -358,7 +417,6 @@ const html = `<!DOCTYPE html>
             No Allure test results were found.
         </div>
     `}
-
 
 </div>
 </body>
