@@ -10,6 +10,13 @@ pipeline {
         nodejs 'NodeJS-22'
     }
 
+    stage('Test ANSI Colors') {
+    steps {
+        echo '\u001B[31mRED TEXT TEST\u001B[0m'
+        echo '\u001B[32mGREEN TEXT TEST\u001B[0m'
+    }
+}
+
     stages {
         stage('Install Dependencies') {
             steps {
