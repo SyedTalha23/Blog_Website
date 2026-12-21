@@ -33,9 +33,7 @@ pipeline {
                         variable: 'ADMIN_REGISTRATION_SECRET'
                     )
                 ]) {
-                    bat '''
-                        "C:\\Program Files\\Git\\bin\\bash.exe" ./run-tests.sh
-                    '''
+                    bat '"C:\\Program Files\\Git\\bin\\bash.exe" ./run-tests.sh'
                 }
             }
         }
@@ -53,9 +51,7 @@ pipeline {
                     // Create and verify the Allure ZIP using Git Bash.
                     if (fileExists('allure-report')) {
                         catchError(buildResult: 'UNSTABLE', stageResult: 'UNSTABLE') {
-                            bat '''
-                                "C:\\Program Files\\Git\\bin\\bash.exe" -c "tar -a -c -f allure-report.zip -C allure-report . && test -s allure-report.zip && ls -lh allure-report.zip && echo Allure ZIP successfully created"
-                            '''
+                            bat '"C:\\Program Files\\Git\\bin\\bash.exe" -c "tar -a -c -f allure-report.zip -C allure-report . && test -s allure-report.zip && ls -lh allure-report.zip && echo Allure ZIP successfully created"'
                         }
                     } else {
                         echo 'Allure HTML report was not generated.'
@@ -73,11 +69,19 @@ pipeline {
                     echo 'Allure results directory not found.'
                 }
 
+                // Check ZIP before archiving.
+                echo 'Checking ZIP before artifact archiving...'
+                bat 'cd & dir /a allure-report.zip'
+
                 // Archive reports, results and test evidence.
                 archiveArtifacts(
                     artifacts: 'allure-results/**, allure-report/**, allure-report.zip, cypress/screenshots/**, cypress/videos/**',
                     allowEmptyArchive: true
                 )
+
+                // Check ZIP after archiving.
+                echo 'Checking ZIP after artifact archiving...'
+                bat 'cd & dir /a allure-report.zip'
 
                 // Send the build notification.
                 withCredentials([
