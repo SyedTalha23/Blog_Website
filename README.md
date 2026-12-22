@@ -195,6 +195,21 @@ This project is intended for:
   are maintained in `package-lock.json`.
 - Run `npm ci` to install dependencies using the committed lockfile.
 
+## CI/CD – Jenkins Integration
+
+Configured Jenkins pipeline to:
+
+- Install project dependencies.
+- Clean previous test results and reports.
+- Check whether the application is already running on port 5000 and stop it if found.
+- Start the application with environment variables injected through Jenkins credentials.
+- Wait for the application to become available before running tests.
+- Execute Cypress tests sequentially in headless mode.
+- Stop the application after test execution.
+- Publish Allure reports and generate a custom HTML test report.
+- Archive test results, screenshots, videos, and reports.
+- Send email notifications with the HTML report attached.
+
 ## Commonly used commands
 
 npm run dev
