@@ -1,3 +1,4 @@
+
 pipeline {
     agent any
 
@@ -32,7 +33,16 @@ pipeline {
 
         stage('Start Application') {
             steps {
-                bat 'call jenkins-start-app.cmd'
+                withCredentials([
+                    string(credentialsId: 'MONGODB_URI', variable: 'MONGODB_URI'),
+                    string(credentialsId: 'JWT_SECRET', variable: 'JWT_SECRET'),
+                    string(credentialsId: 'SESSION_SECRET', variable: 'SESSION_SECRET'),
+                    string(credentialsId: 'NODE_ENV', variable: 'NODE_ENV'),
+                    string(credentialsId: 'PORT', variable: 'PORT'),
+                    string(credentialsId: 'ADMIN_REGISTRATION_SECRET', variable: 'ADMIN_REGISTRATION_SECRET')
+                ]) {
+                    bat 'call jenkins-start-app.cmd'
+                }
             }
         }
 

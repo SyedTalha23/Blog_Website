@@ -1,3 +1,4 @@
+
 @echo off
 setlocal
 
@@ -14,7 +15,7 @@ for /L %%i in (1,1,30) do (
 
     if not errorlevel 1 goto application_ready
 
-    timeout /t 1 /nobreak >nul
+    ping -n 2 127.0.0.1 >nul
 )
 
 echo Application failed to start within 30 seconds.
