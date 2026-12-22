@@ -238,3 +238,4 @@ npx http-server -p 8000
 npm run report:simple
 - To generate a simple and lighweight html report from allure-results, make sure to empty allure-results folder before test execution.
 
+.
