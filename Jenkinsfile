@@ -1,4 +1,3 @@
-
 pipeline {
     agent any
 
@@ -25,6 +24,18 @@ pipeline {
             }
         }
 
+        stage('Stop Existing Application') {
+            steps {
+                bat 'call jenkins-stop-app.cmd'
+            }
+        }
+
+        stage('Start Application') {
+            steps {
+                bat 'call jenkins-start-app.cmd'
+            }
+        }
+
         stage('Run Cypress Tests') {
             steps {
                 withCredentials([
@@ -42,6 +53,10 @@ pipeline {
     post {
         always {
             script {
+
+                // Stop application after test execution.
+                bat 'call jenkins-stop-app.cmd'
+
                 if (fileExists('allure-results')) {
 
                     // Publish Allure report using the Jenkins Allure plugin.

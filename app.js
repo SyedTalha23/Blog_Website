@@ -19,8 +19,6 @@ const jwtSecret = process.env.JWT_SECRET;
 const app = express(); 
 const PORT = process.env.PORT || 5000;
   
-//Connecting to db
-connectDB();
 
 app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
@@ -69,6 +67,22 @@ app.use('/', require('./server/routes/main'));
 app.use('/', require('./server/routes/admin'));
 app.use('/', require('./server/routes/standardUser'));
 app.use('/', require('./server/routes/qa'));
-app.listen(PORT, ()=> {
-  console.log(`App listening on port ${PORT}`);
-});
+
+
+
+
+const startServer = async () => {
+  try {
+    await connectDB();
+
+    app.listen(PORT, () => {
+      console.log(`App listening on port ${PORT}`);
+    });
+
+  } catch (error) {
+    console.error('Application startup failed:', error.message);
+    process.exit(1);
+  }
+};
+
+startServer();

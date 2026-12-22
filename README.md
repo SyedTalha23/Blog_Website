@@ -206,19 +206,20 @@ npm run start
 - It does not automatically restarts application when files change.
 
 npm run cy:open
-- To run cypress tests through GUI
+- To run cypress tests through GUI.
 
 ./run-tests.sh
-- Bash script to run Cypress WEB automation tests in headless mode using electron browser
+- Bash script to run Cypress WEB automation tests in headless mode using electron browser.
 
 npm run allure:generate
-- To generate allure report after the test exection
+- To generate allure report after the test exection.
 
 npm run allure:open
-- To open the generated allure report
+- To open the generated allure report.
 
 npx http-server -p 8000
-- To host http server serving allure report, cd into the report folder containing index.html then run the command
+- To host http server serving allure report, cd into the report folder containing index.html then run the command.
 
-
+npm run report:simple
+- To generate a simple and lighweight html report from allure-results, make sure to empty allure-results folder before test execution.
 
