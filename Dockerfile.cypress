@@ -1,0 +1,18 @@
+
+# Use the official Cypress image with Cypress 13.17.0 preinstalled
+FROM cypress/included:13.17.0
+
+# Set the working directory inside the container
+WORKDIR /app
+
+# Copy dependency manifests
+COPY package*.json ./
+
+# Install all dependencies, including testing dependencies
+RUN npm ci
+
+# Copy project files into the Cypress image
+COPY . .
+
+# Default command: execute Cypress tests
+CMD ["npx", "cypress", "run"]

@@ -12,7 +12,8 @@ const { seedPosts } = require("./testDataUtilityScripts/createMultiplePosts");
 
 module.exports = defineConfig({
   e2e: {
-    baseUrl: "http://localhost:5000",
+    baseUrl: process.env.CYPRESS_BASE_URL || "http://localhost:5000",
+    // baseUrl: "http://localhost:5000",
 
     specPattern: "**/*.feature",
 

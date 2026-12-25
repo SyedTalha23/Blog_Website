@@ -151,12 +151,14 @@ When("I am on the admin Q&A activity page", () => {
   cy.conditionalWait(1000);
 });
 
-// --- URL Verification ---
 
 Then("I should be on the admin dashboard page", () => {
   cy.url().should("satisfy", (url) => {
-    return url.includes("/adminDashboard") || url === "http://localhost:5000/";
+    const pathname = new URL(url).pathname;
+
+    return pathname.includes("/adminDashboard") || pathname === "/";
   });
+
   cy.conditionalWait(1000);
 });
 
@@ -297,7 +299,7 @@ Then("I should not see my answer {string}", (answerText) => {
 When("I click on the Delete button for my question", () => {
   cy.get('.question-actions .comment-delete-form button[type="submit"]').click();
   cy.conditionalWait(1000);
-  cy.url().should("eq", "http://localhost:5000/questions");
+  cy.location("pathname").should("eq", "/questions");
   cy.conditionalWait(1000);
   cy.reload();
   cy.conditionalWait(1000);

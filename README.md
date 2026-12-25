@@ -237,3 +237,69 @@ npx http-server -p 8000
 
 npm run report:simple
 - To generate a simple and lighweight html report from allure-results, make sure to empty allure-results folder before test execution.
+
+docker build -t blog-app .
+- To build docker image of the blog app
+
+docker images
+- To list docker images
+
+docker run -d --name blog-app --env-file .env -p 5000:5000 blog-app
+- To create and start docker container containing the blog app
+
+docker ps
+- To see currently running containers
+
+docker logs blog-app
+- To see blog-app's console output/log
+
+docker stop blog-app
+- To stop blog-app container
+
+docker start blog-app
+- To start already existing container again
+
+docker rm blog-app
+- To remove blog-app container
+
+docker pull cypress/included:13.17.0
+- To pull cypress image
+
+docker network create blog-network
+- To create docker network with name blog-network
+
+docker network ls
+- To list docker networks
+
+docker network connect blog-network blog-app
+- To connect blog-app container to created blog-network
+
+docker network inspect blog-network
+- To displays detailed network information, including the containers connected to blog-network.
+
+docker run --rm --network blog-network curlimages/curl:latest http://blog-app:5000
+- To verify temporary curl container can successfully reach application through blog-network using the hostname blog-app.
+
+docker build -f Dockerfile.cypress -t blog-cypress .
+- To build docker image of cypress tests for blog app.
+
+docker run --rm --name cypress-runner --network blog-network -e CYPRESS_BASE_URL=http://blog-app:5000 --env-file .env -v "%cd%\allure-results:/app/allure-results" -v "%cd%\cypress\screenshots:/app/cypress/screenshots" -v "%cd%\cypress\videos:/app/cypress/videos" blog-cypress
+- To run all Cypress tests inside a Docker container connected to the application, pass the required environment variables, save test reports and artifacts to the local project folders, and automatically remove the container after execution.
+
+docker compose config
+- To validates compose.yaml.
+
+docker compose up --build -d blog-app
+- To run the application container though docker compose.
+
+docker compose ps
+- To view running containers associated with Compose project
+
+docker compose run --build --rm cypress
+- To run the cypress tests container though docker compose.
+
+docker compose up --build --abort-on-container-exit --exit-code-from cypress
+- To start blog app container then run cypress test container in one go.
+
+docker compose down
+- To stop and remove the Compose containers and its automatically created network.

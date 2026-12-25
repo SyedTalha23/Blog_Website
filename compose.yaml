@@ -1,0 +1,51 @@
+
+services:
+
+  # Application service
+  blog-app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    image: blog-app
+
+    ports:
+      - "5000:5000"
+
+    env_file:
+      - .env
+
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "require('http').get('http://127.0.0.1:5000', r => process.exit(r.statusCode < 500 ? 0 : 1)).on('error', () => process.exit(1))"
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+
+
+  # Cypress testing service
+  cypress:
+    build:
+      context: .
+      dockerfile: Dockerfile.cypress
+
+    image: blog-cypress
+
+    env_file:
+      - .env
+
+    environment:
+      CYPRESS_BASE_URL: http://blog-app:5000
+
+    depends_on:
+      blog-app:
+        condition: service_healthy
+
+    volumes:
+      - ./allure-results:/app/allure-results
+      - ./cypress/screenshots:/app/cypress/screenshots
+      - ./cypress/videos:/app/cypress/videos

@@ -1,0 +1,31 @@
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Dependencies - install inside the Cypress image
+node_modules/
+npm-debug.log*
+
+# Git
+.git/
+.gitignore
+
+# Jenkins
+Jenkinsfile*
+jenkins-*.cmd
+jenkins-*.log
+
+# Previous test results and reports
+allure-results/
+allure-report/
+simple-report.html
+cypress/screenshots/
+cypress/videos/
+cypress/downloads/
+
+# Local development files
+.vscode/
+.DS_Store
+Thumbs.db

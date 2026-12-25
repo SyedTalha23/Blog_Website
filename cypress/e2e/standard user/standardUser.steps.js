@@ -51,7 +51,7 @@ Then("I should see registration success", () => {
 });
 
 Then("I should be redirected to the home page", () => {
-  cy.url().should("eq", "http://localhost:5000/");
+  cy.location("pathname").should("eq", "/");
 });
 
 Then("I should be logged in as a standard user", () => {

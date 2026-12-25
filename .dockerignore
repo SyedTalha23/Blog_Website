@@ -1,0 +1,37 @@
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Dependencies
+node_modules/
+npm-debug.log*
+
+# Git
+.git/
+.gitignore
+
+# Cypress and test automation
+cypress/
+cypress.config.js
+testDataUtilityScripts/
+run-tests.cmd
+run-tests.sh
+
+# Jenkins
+Jenkinsfile*
+jenkins-*.cmd
+jenkins-*.log
+
+# Test results and reports
+allure-results/
+allure-report/
+simple-report.html
+cypress/screenshots/
+cypress/videos/
+cypress/downloads/
+
+# Local development files
+.vscode/
+.DS_Store
+Thumbs.db
